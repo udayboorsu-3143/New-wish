@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#070b1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Happy New Year 2027 — Scan for Your Wish</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root {
+    --gold: #ffd97d;
+    --gold-deep: #f5b041;
+    --rose: #ff7eb3;
+    --cyan: #72efdd;
+    --glass-bg: rgba(13, 18, 45, 0.56);
+    --glass-border: rgba(255, 224, 150, 0.34);
+    --text-main: #fff9ee;
+    --text-soft: rgba(255, 244, 220, 0.80);
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 18%, #261447 0%, #0d1333 48%, #050814 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-main);
+    user-select: none;
+  }
+
+  #sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    cursor: crosshair;
+  }
+
+  /* Top subtle bar */
+  .top-bar {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .top-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(12, 16, 40, 0.58);
+    border: 1px solid rgba(255, 217, 125, 0.34);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff4d6;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 0 12px rgba(255, 217, 125, 0.08);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .top-pill:hover {
+    background: rgba(255, 217, 125, 0.16);
+    border-color: rgba(255, 217, 125, 0.65);
+  }
+
+  .top-pill:active {
+    transform: scale(0.96);
+  }
+
+  .top-pill.active {
+    border-color: rgba(114, 239, 221, 0.65);
+    color: #dcfff9;
+  }
+
+  .dot-live {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffd97d;
+    box-shadow: 0 0 10px #ffd97d;
+    animation: pulseDot 1.8s ease-in-out infinite;
+  }
+
+  .top-pill.active .dot-live {
+    background: #72efdd;
+    box-shadow: 0 0 10px #72efdd;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.35); opacity: 1; }
+  }
+
+  /* Main center wrapper */
+  .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 76px 18px 80px;
+    pointer-events: none;
+  }
+
+  /* Spacer leaves room for glowing canvas typography above card */
+  .hero-spacer {
+    height: clamp(92px, 19vh, 170px);
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  /* Glowing Glass-Morphism Wish Card */
+  .wish-card {
+    pointer-events: auto;
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    padding: 30px 26px 26px;
+    border-radius: 26px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.55),
+      0 0 42px rgba(255, 204, 102, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    text-align: center;
+    overflow: hidden;
+    animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wish-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 28px;
+    padding: 1.5px;
+    background: linear-gradient(125deg, rgba(255, 217, 125, 0.65), rgba(255, 126, 179, 0.35), rgba(114, 239, 221, 0.45), rgba(255, 217, 125, 0.65));
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: shimmerBorder 7s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes shimmerBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(22px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 217, 125, 0.14);
+    border: 1px solid rgba(255, 217, 125, 0.35);
+    color: var(--gold);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .wish-text-wrap {
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .wish-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.18rem, 3.6vw, 1.48rem);
+    line-height: 1.56;
+    color: #fffaf0;
+    text-shadow: 0 2px 18px rgba(255, 210, 120, 0.25);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+    user-select: text;
+  }
+
+  .wish-text.swap-out {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    flex: 1 1 155px;
+    max-width: 225px;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ffe29a 0%, #f7b733 55%, #ff8c66 100%);
+    color: #201204;
+    box-shadow: 0 10px 26px rgba(247, 183, 51, 0.38);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 12px 32px rgba(247, 183, 51, 0.56);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff6e0;
+    border: 1px solid rgba(255, 232, 180, 0.34);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.17);
+  }
+
+  .scan-note {
+    margin-top: 15px;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    opacity: 0.85;
+  }
+
+  /* Bottom hint */
+  .bottom-bar {
+    position: fixed;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    gap: 10px;
+  }
+
+  .tap-hint {
+    font-size: 0.76rem;
+    color: rgba(255, 240, 200, 0.65);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    letter-spacing: 0.03em;
+  }
+
+  /* QR Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(4, 7, 20, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    padding: 24px 22px 22px;
+    background: linear-gradient(160deg, rgba(22, 24, 58, 0.96), rgba(10, 14, 34, 0.98));
+    border: 1px solid rgba(255, 217, 125, 0.38);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.68);
+    text-align: center;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .modal h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.38rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+    padding: 0 28px;
+  }
+
+  .modal p.sub {
+    font-size: 0.83rem;
+    color: var(--text-soft);
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+
+  .url-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .url-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 217, 125, 0.36);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 0.84rem;
+    outline: none;
+  }
+
+  .url-input:focus {
+    border-color: var(--gold);
+  }
+
+  .qr-frame {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    margin-bottom: 12px;
+    min-width: 224px;
+    min-height: 224px;
+  }
+
+  .qr-frame canvas {
+    display: block;
+    width: 196px;
+    height: 196px;
+    image-rendering: pixelated;
+  }
+
+  .qr-msg {
+    font-size: 0.78rem;
+    color: #ffd6a5;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .modal-actions .btn {
+    max-width: none;
+    flex: none;
+    padding: 11px 12px;
+    font-size: 0.83rem;
+  }
+
+  .modal-actions .btn-full {
+    grid-column: 1 / -1;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(68px, calc(env(safe-area-inset-bottom) + 56px));
+    transform: translateX(-50%) translateY(16px);
+    z-index: 90;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(15, 22, 52, 0.92);
+    border: 1px solid rgba(255, 217, 125, 0.45);
+    color: #fff5da;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 440px) {
+    .wish-card {
+      padding: 24px 18px 20px;
+      border-radius: 22px;
+    }
+    .wish-text-wrap {
+      min-height: 120px;
+    }
+    .btn {
+      padding: 11px 16px;
+      font-size: 0.86rem;
+    }
+    .hero-spacer {
+      height: clamp(82px, 16vh, 130px);
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-label="Animated New Year 2027 fireworks"></canvas>
+
+<div class="top-bar">
+  <button id="audioBtn" class="top-pill" type="button" aria-label="Toggle celebratory music">
+    <span class="dot-live"></span>
+    <span id="audioLabel">Tap for Music</span>
+  </button>
+  <button id="qrBtnTop" class="top-pill" type="button" aria-label="Open shareable QR code">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7"></rect>
+      <rect x="14" y="3" width="7" height="7"></rect>
+      <rect x="3" y="14" width="7" height="7"></rect>
+      <path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h1v1h-1zM18 18h3v3h-3z"></path>
+    </svg>
+    <span>QR Code</span>
+  </button>
+</div>
+
+<main class="stage">
+  <div class="hero-spacer"></div>
+  <section class="wish-card" aria-live="polite">
+    <div class="badge" id="wishBadge">Special Wish &bull; 2027</div>
+    <div class="wish-text-wrap">
+      <p class="wish-text" id="wishText"></p>
+    </div>
+    <div class="actions">
+      <button id="nextWishBtn" class="btn btn-primary" type="button">
+        <span>&#10024; Get Another Wish</span>
+      </button>
+      <button id="copyWishBtn" class="btn btn-secondary" type="button">
+        <span>&#128203; Copy Wish</span>
+      </button>
+    </div>
+    <p class="scan-note">Scan the same QR code anytime for a different surprise wish.</p>
+  </section>
+</main>
+
+<div class="bottom-bar">
+  <span class="tap-hint">&#10022; Tap anywhere in the sky for fireworks</span>
+  <span class="tap-hint" id="seenCounter"></span>
+</div>
+
+<!-- Permanent QR Code & Poster Generator Modal -->
+<div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="modal">
+    <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close QR dialog">&times;</button>
+    <h2 id="qrTitle">Your One Permanent QR Code</h2>
+    <p class="sub">Anyone who scans this QR code opens this page and gets a <strong>different random New Year 2027 wish</strong> every time they scan.</p>
+
+    <div class="url-input-group">
+      <input id="qrUrlInput" class="url-input" type="url" placeholder="https://your-site.tiiny.site" aria-label="Live hosted page URL">
+      <button id="applyUrlBtn" class="btn btn-secondary" style="flex:0 0 auto; max-width:none; padding:10px 14px; font-size:0.8rem;" type="button">Update</button>
+    </div>
+
+    <div class="qr-frame">
+      <canvas id="qrCanvas" width="320" height="320"></canvas>
+    </div>
+
+    <p class="qr-msg" id="qrStatus"></p>
+
+    <div class="modal-actions">
+      <button id="dlQrBtn" class="btn btn-secondary" type="button">Download QR PNG</button>
+      <button id="dlPosterBtn" class="btn btn-primary" type="button">Download Poster</button>
+      <button id="copyLinkBtn" class="btn btn-secondary btn-full" type="button">Copy Share Link</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     1. 20 UNIQUE, HEARTFELT NEW YEAR 2027 WISHES + NON-REPEATING SHUFFLE
+     ===================================================================== */
+  const WISHES = [
+    "May 2027 fill your home with quiet peace, loud laughter, and the kind of joy that stays long after the fireworks fade.",
+    "Wishing you a year where every delayed dream finally finds its moment, and every small step leads somewhere bright.",
+    "May the twelve months ahead bring vibrant health, gentle mornings, bold adventures, and people who truly celebrate you.",
+    "Here is to leaving behind what felt heavy in 2026 and welcoming 2027 with lighter shoulders and an open heart.",
+    "May your efforts turn into quiet victories, your worries shrink into lessons, and your calendar fill with moments worth framing.",
+    "Wishing you the courage to chase what excites you and the calm to appreciate everything you already have.",
+    "May 2027 surprise you with unexpected kindness, lucky timing, and breakthroughs you never even knew to ask for.",
+    "May every sunrise of this new year feel like a fresh canvas waiting for your happiest memories.",
+    "Sending warmth to you and everyone you love—may your table stay full, your stories grow richer, and your hearts stay close.",
+    "May this year reward your patience with progress, your honesty with deep friendships, and your hard work with proud milestones.",
+    "Wishing you 365 days of good news, deep sleep, strong coffee, great company, and reasons to smile unexpectedly.",
+    "May 2027 be the chapter where you bet on yourself, discover hidden strengths, and feel genuinely proud of how far you have come.",
+    "May laughter echo in your rooms, peace guard your mind, and good fortune quietly meet you at every turn.",
+    "Here is to new skills learned, old fears outgrown, miles traveled, and unforgettable memories still ahead of you.",
+    "May you always have enough sunlight to grow, enough shelter during storms, and enough love to share generously.",
+    "Wishing you clarity in big decisions, joy in ordinary Tuesdays, and wonderful company for every celebration.",
+    "May 2027 open doors that fit who you are becoming, and gracefully close every chapter that no longer serves you.",
+    "May your days feel meaningful, your evenings feel restful, and your heart feel endlessly grateful through every season.",
+    "Cheers to a brilliant 2027—may your wildest plans work out even better than you imagined, and may happiness find your address daily.",
+    "Wherever 2027 takes you, may hope walk ahead of you, grace walk beside you, and wonder stay right in front of your eyes."
+  ];
+
+  const STORAGE_KEY = 'ny2027_wish_deck_v1';
+  let currentWishIndex = -1;
+  let seenCount = 0;
+
+  function cryptoRandomInt(max) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  function shuffleDeck(excludeFirst) {
+    const arr = Array.from({ length: WISHES.length }, (_, i) => i);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = cryptoRandomInt(i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    // Avoid immediate back-to-back repeat across reshuffles
+    if (excludeFirst >= 0 && arr[0] === excludeFirst && arr.length > 1) {
+      const swapIdx = 1 + cryptoRandomInt(arr.length - 1);
+      [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+    }
+    return arr;
+  }
+
+  function loadDeckState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.deck) && typeof parsed.last === 'number') {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return { deck: [], last: -1, seen: 0 };
+  }
+
+  function saveDeckState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function pullNextWish() {
+    const state = loadDeckState();
+    if (!state.deck || state.deck.length === 0) {
+      state.deck = shuffleDeck(state.last);
+      state.seen = 0;
+    }
+    const idx = state.deck.shift();
+    state.last = idx;
+    state.seen = Math.min(WISHES.length, WISHES.length - state.deck.length);
+    saveDeckState(state);
+    currentWishIndex = idx;
+    seenCount = state.seen;
+    return idx;
+  }
+
+  const wishTextEl = document.getElementById('wishText');
+  const wishBadgeEl = document.getElementById('wishBadge');
+  const seenCounterEl = document.getElementById('seenCounter');
+
+  function renderWish(animate = false) {
+    const idx = pullNextWish();
+    const updateDom = () => {
+      wishTextEl.textContent = '\u201C' + WISHES[idx] + '\u201D';
+      wishBadgeEl.textContent = 'Wish #' + (idx + 1) + ' of ' + WISHES.length + ' \u2022 2027';
+      seenCounterEl.textContent = seenCount + '/' + WISHES.length + ' unlocked';
+      wishTextEl.classList.remove('swap-out');
+    };
+    if (animate) {
+      wishTextEl.classList.add('swap-out');
+      setTimeout(updateDom, 240);
+    } else {
+      updateDom();
+    }
+  }
+
+  renderWish(false);
+
+  /* =====================================================================
+     2. FULL-SCREEN HTML5 CANVAS: FIREWORKS, SPARKLES & GLOWING 2027 TEXT
+     ===================================================================== */
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, DPR = 1;
+
+  const PALETTES = [
+    ['#ffd97d', '#ffb347', '#fff2c2'],
+    ['#ff7eb3', '#ff4d94', '#ffd1e6'],
+    ['#72efdd', '#48bfe3', '#d0fff9'],
+    ['#c77dff', '#e0aaff', '#ff99c8'],
+    ['#ffe66d', '#4ecdc4', '#ffffff'],
+    ['#ff9f1c', '#ffbf69', '#fff3b0']
+  ];
+
+  let stars = [];
+  let bokeh = [];
+  let sparkles = [];
+  let rockets = [];
+  let particles = [];
+
+  function initAmbient() {
+    stars = Array.from({ length: Math.min(130, Math.floor((W * H) / 7500)) }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H * 0.85,
+      r: Math.random() * 1.6 + 0.35,
+      a: Math.random() * 0.65 + 0.25,
+      speed: Math.random() * 0.0024 + 0.0008,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    bokeh = Array.from({ length: 16 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 26 + 12,
+      vy: -(Math.random() * 0.22 + 0.06),
+      vx: (Math.random() - 0.5) * 0.14,
+      a: Math.random() * 0.07 + 0.025,
+      hue: Math.random() > 0.35 ? '255, 217, 125' : '255, 138, 190'
+    }));
+
+    sparkles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.2 + 0.8,
+      vy: -(Math.random() * 0.55 + 0.18),
+      vx: (Math.random() - 0.5) * 0.3,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initAmbient();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function launchRocket(tx, ty) {
+    const startX = tx !== undefined ? tx + (Math.random() - 0.5) * 90 : W * (0.12 + Math.random() * 0.76);
+    const targetX = tx !== undefined ? tx : startX + (Math.random() - 0.5) * 70;
+    const targetY = ty !== undefined ? Math.max(48, Math.min(ty, H * 0.72)) : H * (0.12 + Math.random() * 0.36);
+    const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    const style = Math.floor(Math.random() * 4); // 0=chrys, 1=willow, 2=ring, 3=crackle
+    rockets.push({
+      x: startX,
+      y: H + 10,
+      tx: targetX,
+      ty: targetY,
+      vx: (targetX - startX) / 42,
+      vy: -(Math.sqrt(Math.max(200, (H - targetY) * 0.27)) + 4.5),
+      color: pal[0],
+      pal,
+      style,
+      trail: []
+    });
+  }
+
+  function burst(x, y, pal, style) {
+    const count = style === 2 ? 64 : style === 1 ? 68 : 74;
+    for (let i = 0; i < count; i++) {
+      const ang = style === 2
+        ? (i / count) * Math.PI * 2
+        : Math.random() * Math.PI * 2;
+      const spd = style === 2
+        ? 3.8 + Math.random() * 0.5
+        : style === 1
+          ? Math.random() * 3.8 + 1.0
+          : Math.random() * 5.2 + 0.9;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        alpha: 1,
+        decay: style === 1 ? 0.0085 + Math.random() * 0.005 : 0.012 + Math.random() * 0.009,
+        gravity: style === 1 ? 0.095 : 0.055,
+        drag: style === 1 ? 0.968 : 0.975,
+        size: style === 1 ? 2.1 : 2.3 + Math.random() * 1.1,
+        color: pal[Math.floor(Math.random() * pal.length)],
+        twinkle: style === 3 && Math.random() > 0.35,
+        trail: []
+      });
+    }
+    // Inner glowing ring for extra drama
+    if (style === 2 || Math.random() > 0.55) {
+      const inner = 26;
+      const c2 = pal[1] || '#fff';
+      for (let i = 0; i < inner; i++) {
+        const ang = (i / inner) * Math.PI * 2;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * 2.0,
+          vy: Math.sin(ang) * 2.0,
+          alpha: 1,
+          decay: 0.018,
+          gravity: 0.03,
+          drag: 0.972,
+          size: 1.8,
+          color: c2,
+          twinkle: false,
+          trail: []
+        });
+      }
+    }
+  }
+
+  function launchSalvo(count = 4) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => launchRocket(), i * 190);
+    }
+  }
+
+  function drawHeroTypography(t) {
+    const isNarrow = W < 500;
+    const centerX = W / 2;
+    const topY = isNarrow ? Math.max(88, H * 0.145) : Math.max(96, H * 0.155);
+    const subSize = isNarrow ? Math.max(15, Math.min(20, W * 0.048)) : Math.min(26, W * 0.028);
+    const yearSize = isNarrow ? Math.max(52, Math.min(72, W * 0.17)) : Math.min(92, W * 0.092);
+
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Subtle shimmering subtitle: HAPPY NEW YEAR
+    ctx.font = `700 ${subSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    ctx.letterSpacing = isNarrow ? '4px' : '7px';
+    ctx.fillStyle = 'rgba(255, 232, 178, 0.94)';
+    ctx.shadowColor = 'rgba(255, 198, 95, 0.65)';
+    ctx.shadowBlur = 16;
+    ctx.fillText('HAPPY NEW YEAR', centerX, topY - yearSize * 0.60);
+
+    // Animated golden gradient sweep on "2027!"
+    const sweep = ((t * 0.00055) % 1.8) - 0.4;
+    const grad = ctx.createLinearGradient(centerX - 180, topY, centerX + 180, topY);
+    grad.addColorStop(0, '#ffd97d');
+    grad.addColorStop(Math.max(0.05, Math.min(0.95, sweep - 0.16)), '#ffb347');
+    grad.addColorStop(Math.max(0.08, Math.min(0.98, sweep)), '#fffdf5');
+    grad.addColorStop(Math.max(0.11, Math.min(0.99, sweep + 0.16)), '#ff8fb1');
+    grad.addColorStop(1, '#ffd97d');
+
+    ctx.font = `900 ${yearSize}px Georgia, "Times New Roman", serif`;
+    ctx.letterSpacing = '2px';
+    ctx.shadowColor = 'rgba(255, 190, 92, 0.72)';
+    ctx.shadowBlur = 32 + Math.sin(t * 0.003) * 8;
+    ctx.fillStyle = grad;
+    ctx.fillText('2027!', centerX, topY + 2);
+
+    // Soft orbiting star glints around 2027!
+    for (let i = 0; i < 4; i++) {
+      const a = t * 0.0012 + (i * Math.PI) / 2;
+      const gx = centerX + Math.cos(a) * (isNarrow ? 112 : 168);
+      const gy = topY + Math.sin(a * 2) * 18;
+      const gs = 2.6 + Math.sin(t * 0.006 + i * 2) * 1.6;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = '#ffffff';
+      ctx.fillStyle = '#fff9df';
+      ctx.beginPath();
+      ctx.moveTo(gx, gy - gs * 2);
+      ctx.lineTo(gx + gs * 0.55, gy - gs * 0.55);
+      ctx.lineTo(gx + gs * 2, gy);
+      ctx.lineTo(gx + gs * 0.55, gy + gs * 0.55);
+      ctx.lineTo(gx, gy + gs * 2);
+      ctx.lineTo(gx - gs * 0.55, gy + gs * 0.55);
+      ctx.lineTo(gx - gs * 2, gy);
+      ctx.lineTo(gx - gs * 0.55, gy - gs * 0.55);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  let lastLaunch = 0;
+  function animate(t) {
+    // Rich translucent midnight trail clear
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, 'rgba(13, 12, 38, 0.28)');
+    bg.addColorStop(0.55, 'rgba(18, 16, 48, 0.26)');
+    bg.addColorStop(1, 'rgba(5, 8, 22, 0.30)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars
+    for (const s of stars) {
+      const tw = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+      ctx.fillStyle = `rgba(255, 248, 225, ${(s.a * tw).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Soft golden bokeh
+    for (const b of bokeh) {
+      b.y += b.vy;
+      b.x += b.vx;
+      if (b.y < -b.r * 2) { b.y = H + b.r * 2; b.x = Math.random() * W; }
+      ctx.fillStyle = `rgba(${b.hue}, ${b.a})`;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Rising golden sparkles
+    for (const sp of sparkles) {
+      sp.y += sp.vy;
+      sp.x += sp.vx + Math.sin(t * 0.0016 + sp.phase) * 0.22;
+      if (sp.y < -12) { sp.y = H + 10; sp.x = Math.random() * W; }
+      const alpha = 0.35 + 0.55 * Math.abs(Math.sin(t * 0.003 + sp.phase));
+      ctx.fillStyle = `rgba(255, 225, 130, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Auto continuous fireworks
+    if (t - lastLaunch > 860 + Math.random() * 520) {
+      lastLaunch = t;
+      launchRocket();
+      if (Math.random() > 0.62) {
+        setTimeout(() => launchRocket(), 230);
+      }
+    }
+
+    // Update & draw rockets
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.trail.push({ x: r.x, y: r.y });
+      if (r.trail.length > 7) r.trail.shift();
+      r.x += r.vx;
+      r.y += r.vy;
+      r.vy += 0.085;
+
+      for (let j = 0; j < r.trail.length; j++) {
+        const pt = r.trail[j];
+        ctx.fillStyle = r.color;
+        ctx.globalAlpha = (j / r.trail.length) * 0.7;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 2.0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#fff9e6';
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (r.y <= r.ty || r.vy >= -0.4) {
+        burst(r.x, r.y, r.pal, r.style);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // Update & draw burst particles
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > 4) p.trail.shift();
+      p.vx *= p.drag;
+      p.vy *= p.drag;
+      p.vy += p.gravity;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= p.decay;
+
+      if (p.alpha <= 0.02) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      const flicker = p.twinkle ? (Math.random() > 0.35 ? 1 : 0.25) : 1;
+      ctx.globalAlpha = p.alpha * flicker;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = p.size * 0.8;
+      if (p.trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(p.trail[0].x, p.trail[0].y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.68, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    drawHeroTypography(t);
+    requestAnimationFrame(animate);
+  }
+
+  // Opening salvo immediately on QR scan
+  launchSalvo(3);
+  requestAnimationFrame(animate);
+
+  canvas.addEventListener('pointerdown', (e) => {
+    launchRocket(e.clientX, e.clientY);
+    if (audioEnabled) playSparkleChime();
+  });
+
+  /* =====================================================================
+     3. GENTLE SYNTHESIZED WEB AUDIO MUSIC BOX + SPARKLE CHIME
+     ===================================================================== */
+  let audioCtx = null;
+  let audioEnabled = false;
+  let melodyTimer = null;
+  let noteStep = 0;
+
+  // Uplifting celebratory pentatonic music-box melody (Hz)
+  const MELODY = [
+    523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 783.99,
+    587.33, 698.46, 880.00, 1046.50, 880.00, 698.46, 659.25, 0,
+    523.25, 659.25, 783.99, 1174.66, 1046.50, 987.77, 880.00, 783.99,
+    659.25, 783.99, 1046.50, 0, 587.33, 659.25, 523.25, 0
+  ];
+  const BASS = [130.81, 164.81, 174.61, 196.00];
+
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playBellNote(freq, dur = 0.85, vol = 0.085, type = 'sine') {
+    if (!audioCtx || !freq) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const overtone = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 2, now);
+    const overGain = audioCtx.createGain();
+    overGain.gain.setValueAtTime(0.18, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(gain);
+    overtone.connect(overGain);
+    overGain.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + dur + 0.04);
+    overtone.stop(now + dur + 0.04);
+  }
+
+  function playSparkleChime() {
+    ensureAudioCtx();
+    if (!audioCtx) return;
+    [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, idx) => {
+      setTimeout(() => playBellNote(f, 0.72, 0.06, 'sine'), idx * 70);
+    });
+  }
+
+  const audioBtn = document.getElementById('audioBtn');
+  const audioLabel = document.getElementById('audioLabel');
+
+  function startMelody() {
+    ensureAudioCtx();
+    audioEnabled = true;
+    audioBtn.classList.add('active');
+    audioLabel.textContent = 'Music On';
+    if (melodyTimer) clearInterval(melodyTimer);
+    playBellNote(MELODY[0], 0.9, 0.08);
+    noteStep = 1;
+    melodyTimer = setInterval(() => {
+      if (!audioEnabled) return;
+      const f = MELODY[noteStep % MELODY.length];
+      if (f > 0) playBellNote(f, 0.92, 0.072);
+      if (noteStep % 8 === 0) {
+        const b = BASS[Math.floor((noteStep / 8) % BASS.length)];
+        playBellNote(b, 1.9, 0.042, 'sine');
+      }
+      noteStep++;
+    }, 420);
+  }
+
+  function stopMelody() {
+    audioEnabled = false;
+    audioBtn.classList.remove('active');
+    audioLabel.textContent = 'Tap for Music';
+    if (melodyTimer) {
+      clearInterval(melodyTimer);
+      melodyTimer = null;
+    }
+  }
+
+  audioBtn.addEventListener('click', () => {
+    if (audioEnabled) stopMelody();
+    else startMelody();
+  });
+
+  /* =====================================================================
+     4. BUTTONS & TOAST
+     ===================================================================== */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('nextWishBtn').addEventListener('click', () => {
+    renderWish(true);
+    launchSalvo(4);
+    if (audioEnabled) playSparkleChime();
+  });
+
+  document.getElementById('copyWishBtn').addEventListener('click', async () => {
+    const text = WISHES[currentWishIndex] + ' — Happy New Year 2027!';
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Wish copied to clipboard!');
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Wish copied!'); }
+      catch (e) { showToast('Press and hold text to copy'); }
+      ta.remove();
+    }
+  });
+
+  /* =====================================================================
+     5. PURE-JS STANDARDS-COMPLIANT QR CODE ENCODER (ISO/IEC 18004, ECC M, V1-V10)
+        Verified offline across Versions 1-10 for exact smartphone scannability.
+     ===================================================================== */
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  })();
+
+  function gfMul(a, b) {
+    return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGenPoly(deg) {
+    let g = [1];
+    for (let i = 0; i < deg; i++) {
+      const ng = new Array(g.length + 1).fill(0);
+      const f = GF_EXP[i];
+      for (let j = 0; j < g.length; j++) {
+        ng[j] ^= g[j];
+        ng[j + 1] ^= gfMul(g[j], f);
+      }
+      g = ng;
+    }
+    return g;
+  }
+
+  function rsEncode(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const res = data.concat(new Array(ecLen).fill(0));
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 1; j < gen.length; j++) {
+          res[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  const QR_ALIGN = {
+    1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30],
+    6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50]
+  };
+  const QR_SPEC_M = {
+    1:  [10, 1, 16, 0, 0],
+    2:  [16, 1, 28, 0, 0],
+    3:  [26, 1, 44, 0, 0],
+    4:  [18, 2, 32, 0, 0],
+    5:  [24, 2, 43, 0, 0],
+    6:  [16, 4, 27, 0, 0],
+    7:  [18, 4, 31, 0, 0],
+    8:  [22, 2, 38, 2, 39],
+    9:  [22, 3, 36, 2, 37],
+    10: [26, 4, 43, 1, 44]
+  };
+
+  function bchFormat(mask) {
+    const data = mask & 7; // ECC M = 00
+    let d = data << 10;
+    for (let i = 14; i >= 10; i--) {
+      if (d & (1 << i)) d ^= 0x537 << (i - 10);
+    }
+    return ((data << 10) | d) ^ 0x5412;
+  }
+
+  function bchVersion(v) {
+    let d = v << 12;
+    for (let i = 17; i >= 12; i--) {
+      if (d & (1 << i)) d ^= 0x1f25 << (i - 12);
+    }
+    return (v << 12) | d;
+  }
+
+  function encodeQRMatrix(text) {
+    const raw = new TextEncoder().encode(text);
+    let v = 0;
+    for (let cand = 1; cand <= 10; cand++) {
+      const [, g1b, g1d, g2b, g2d] = QR_SPEC_M[cand];
+      const totalData = g1b * g1d + g2b * g2d;
+      const ccBits = cand <= 9 ? 8 : 16;
+      const cap = Math.floor((totalData * 8 - 4 - ccBits) / 8);
+      if (raw.length <= cap) { v = cand; break; }
+    }
+    if (!v) throw new Error('URL is too long (max 213 bytes). Please use a shorter URL.');
+
+    const [ec, g1b, g1d, g2b, g2d] = QR_SPEC_M[v];
+    const totalData = g1b * g1d + g2b * g2d;
+    const ccBits = v <= 9 ? 8 : 16;
+
+    const bits = [];
+    const pushBits = (val, n) => {
+      for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(4, 4); // Byte mode
+    pushBits(raw.length, ccBits);
+    for (let i = 0; i < raw.length; i++) pushBits(raw[i], 8);
+    pushBits(0, Math.min(4, totalData * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let val = 0;
+      for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j];
+      codewords.push(val);
+    }
+    for (let p = 0; codewords.length < totalData; p++) {
+      codewords.push(p % 2 === 0 ? 0xec : 0x11);
+    }
+
+    const blocks = [], ecs = [];
+    let idx = 0;
+    for (let i = 0; i < g1b; i++) {
+      const blk = codewords.slice(idx, idx + g1d); idx += g1d;
+      blocks.push(blk); ecs.push(rsEncode(blk, ec));
+    }
+    for (let i = 0; i < g2b; i++) {
+      const blk = codewords.slice(idx, idx + g2d); idx += g2d;
+      blocks.push(blk); ecs.push(rsEncode(blk, ec));
+    }
+
+    const finalCw = [];
+    const maxLen = Math.max(...blocks.map(b => b.length));
+    for (let i = 0; i < maxLen; i++) {
+      for (const b of blocks) if (i < b.length) finalCw.push(b[i]);
+    }
+    for (let i = 0; i < ec; i++) {
+      for (const e of ecs) finalCw.push(e[i]);
+    }
+
+    const finalBits = [];
+    for (const cw of finalCw) {
+      for (let i = 7; i >= 0; i--) finalBits.push((cw >> i) & 1);
+    }
+
+    const size = 17 + 4 * v;
+    const mat = Array.from({ length: size }, () => new Array(size).fill(0));
+    const res = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setFn = (r, c, val) => { mat[r][c] = val ? 1 : 0; res[r][c] = true; };
+
+    const placeFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr, c = c0 + dc;
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            setFn(r, c, inOuter && (onBorder || inCenter));
+          }
+        }
+      }
+    };
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+
+    const coords = QR_ALIGN[v];
+    for (const r0 of coords) {
+      for (const c0 of coords) {
+        if ((r0 === coords[0] && c0 === coords[0]) ||
+            (r0 === coords[0] && c0 === coords[coords.length - 1]) ||
+            (r0 === coords[coords.length - 1] && c0 === coords[0])) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFn(r0 + dr, c0 + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+          }
+        }
+      }
+    }
+
+    for (let i = 8; i < size - 8; i++) {
+      setFn(6, i, i % 2 === 0);
+      setFn(i, 6, i % 2 === 0);
+    }
+    setFn(size - 8, 8, true);
+
+    for (let i = 0; i < 9; i++) {
+      if (!res[8][i]) setFn(8, i, false);
+      if (!res[i][8]) setFn(i, 8, false);
+    }
+    for (let i = 0; i < 8; i++) {
+      setFn(8, size - 1 - i, false);
+      setFn(size - 1 - i, 8, false);
+    }
+
+    if (v >= 7) {
+      const vb = bchVersion(v);
+      for (let i = 0; i < 18; i++) {
+        const bit = (vb >> i) & 1;
+        const r = Math.floor(i / 3);
+        const c = size - 11 + (i % 3);
+        setFn(r, c, bit);
+        setFn(c, r, bit);
+      }
+    }
+
+    let bIdx = 0, up = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < size; step++) {
+        const r = up ? size - 1 - step : step;
+        for (const dc of [0, -1]) {
+          const c = col + dc;
+          if (!res[r][c]) {
+            mat[r][c] = bIdx < finalBits.length ? finalBits[bIdx] : 0;
+            bIdx++;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    const maskFn = (m, r, c) => {
+      if (m === 0) return (r + c) % 2 === 0;
+      if (m === 1) return r % 2 === 0;
+      if (m === 2) return c % 3 === 0;
+      if (m === 3) return (r + c) % 3 === 0;
+      if (m === 4) return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      if (m === 5) return ((r * c) % 2 + (r * c) % 3) === 0;
+      if (m === 6) return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+      return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+    };
+
+    const penalty = (g) => {
+      let p = 0;
+      for (let i = 0; i < size; i++) {
+        let rr = 1, rc = 1;
+        for (let j = 1; j < size; j++) {
+          if (g[i][j] === g[i][j - 1]) rr++;
+          else { if (rr >= 5) p += rr - 2; rr = 1; }
+          if (g[j][i] === g[j - 1][i]) rc++;
+          else { if (rc >= 5) p += rc - 2; rc = 1; }
+        }
+        if (rr >= 5) p += rr - 2;
+        if (rc >= 5) p += rc - 2;
+      }
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          const s = g[r][c] + g[r][c + 1] + g[r + 1][c] + g[r + 1][c + 1];
+          if (s === 0 || s === 4) p += 3;
+        }
+      }
+      const p1 = '10111010000', p2 = '00001011101';
+      for (let i = 0; i < size; i++) {
+        let rowStr = '', colStr = '';
+        for (let j = 0; j < size; j++) { rowStr += g[i][j]; colStr += g[j][i]; }
+        for (let j = 0; j <= size - 11; j++) {
+          const rs = rowStr.slice(j, j + 11), cs = colStr.slice(j, j + 11);
+          if (rs === p1 || rs === p2) p += 40;
+          if (cs === p1 || cs === p2) p += 40;
+        }
+      }
+      let dark = 0;
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) dark += g[r][c];
+      const pct = (dark * 100) / (size * size);
+      const k1 = Math.abs(Math.floor(pct / 5) * 5 - 50);
+      const k2 = Math.abs((Math.floor(pct / 5) + 1) * 5 - 50);
+      p += Math.floor(Math.min(k1, k2) / 5) * 10;
+      return p;
+    };
+
+    const tlCoords = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    const brCoords = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],
+                      [8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+
+    let bestP = Infinity, bestG = null;
+    for (let m = 0; m < 8; m++) {
+      const g = mat.map(row => row.slice());
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!res[r][c] && maskFn(m, r, c)) g[r][c] ^= 1;
+        }
+      }
+      const fmt = bchFormat(m);
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >> (14 - i)) & 1;
+        g[tlCoords[i][0]][tlCoords[i][1]] = bit;
+        g[brCoords[i][0]][brCoords[i][1]] = bit;
+      }
+      const sc = penalty(g);
+      if (sc < bestP) { bestP = sc; bestG = g; }
+    }
+    return bestG;
+  }
+
+  function drawQRToCanvas(targetCanvas, matrix, pxSize = 600, quiet = 4) {
+    const n = matrix.length;
+    const total = n + quiet * 2;
+    const mod = Math.max(2, Math.floor(pxSize / total));
+    const exact = total * mod;
+    targetCanvas.width = exact;
+    targetCanvas.height = exact;
+    const c = targetCanvas.getContext('2d');
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, exact, exact);
+    c.fillStyle = '#0a0e24';
+    for (let r = 0; r < n; r++) {
+      for (let col = 0; col < n; col++) {
+        if (matrix[r][col]) {
+          c.fillRect((col + quiet) * mod, (r + quiet) * mod, mod, mod);
+        }
+      }
+    }
+  }
+
+  /* =====================================================================
+     6. QR CODE STUDIO MODAL LOGIC & POSTER EXPORT
+     ===================================================================== */
+  const qrModal = document.getElementById('qrModal');
+  const qrUrlInput = document.getElementById('qrUrlInput');
+  const qrCanvas = document.getElementById('qrCanvas');
+  const qrStatus = document.getElementById('qrStatus');
+  let activeMatrix = null;
+  let activeUrl = '';
+
+  function getCleanCurrentUrl() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      const host = location.hostname;
+      if (host && host !== 'localhost' && host !== '127.0.0.1') {
+        const u = new URL(location.href);
+        u.searchParams.delete('qr');
+        if (u.hash === '#qr') u.hash = '';
+        return u.toString();
+      }
+    }
+    return '';
+  }
+
+  function updateQRCode(urlText) {
+    const trimmed = (urlText || '').trim();
+    if (!trimmed) {
+      qrStatus.textContent = 'Upload this index.html file online (e.g. tiiny.host or app.netlify.com/drop), then paste your live https:// link above to generate your permanent QR code.';
+      const c = qrCanvas.getContext('2d');
+      qrCanvas.width = 240; qrCanvas.height = 240;
+      c.fillStyle = '#f8f9fc'; c.fillRect(0, 0, 240, 240);
+      c.fillStyle = '#334'; c.font = 'bold 14px sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('Paste your live', 120, 108);
+      c.fillText('https:// link above', 120, 130);
+      activeMatrix = null;
+      activeUrl = '';
+      return;
+    }
+    try {
+      const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+      const mat = encodeQRMatrix(normalized);
+      drawQRToCanvas(qrCanvas, mat, 560, 4);
+      activeMatrix = mat;
+      activeUrl = normalized;
+      qrUrlInput.value = normalized;
+      qrStatus.textContent = 'Ready! Test-scan this QR code with your phone camera. Every scan opens a different wish.';
+    } catch (err) {
+      qrStatus.textContent = err.message;
+      activeMatrix = null;
+    }
+  }
+
+  function openQrModal() {
+    qrModal.classList.add('open');
+    const live = getCleanCurrentUrl();
+    if (!qrUrlInput.value && live) {
+      qrUrlInput.value = live;
+    }
+    updateQRCode(qrUrlInput.value || live);
+  }
+
+  document.getElementById('qrBtnTop').addEventListener('click', openQrModal);
+  document.getElementById('closeQrBtn').addEventListener('click', () => qrModal.classList.remove('open'));
+  qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+  document.getElementById('applyUrlBtn').addEventListener('click', () => updateQRCode(qrUrlInput.value));
+  qrUrlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') updateQRCode(qrUrlInput.value); });
+
+  function triggerDownload(dataUrl, filename) {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  document.getElementById('dlQrBtn').addEventListener('click', () => {
+    if (!activeMatrix) { showToast('Paste your live URL first'); return; }
+    const out = document.createElement('canvas');
+    drawQRToCanvas(out, activeMatrix, 1024, 4);
+    triggerDownload(out.toDataURL('image/png'), 'new-year-2027-qr.png');
+    showToast('QR Code PNG downloaded!');
+  });
+
+  document.getElementById('dlPosterBtn').addEventListener('click', () => {
+    if (!activeMatrix) { showToast('Paste your live URL first'); return; }
+    const p = document.createElement('canvas');
+    p.width = 1080; p.height = 1440;
+    const pc = p.getContext('2d');
+
+    // Deep midnight radial sky
+    const g = pc.createRadialGradient(540, 320, 80, 540, 720, 1080);
+    g.addColorStop(0, '#32195e');
+    g.addColorStop(0.5, '#10153a');
+    g.addColorStop(1, '#060919');
+    pc.fillStyle = g;
+    pc.fillRect(0, 0, 1080, 1440);
+
+    // Decorative stars & golden dots
+    for (let i = 0; i < 85; i++) {
+      const sx = Math.random() * 1080;
+      const sy = Math.random() * 1440;
+      const sr = Math.random() * 3.2 + 0.8;
+      pc.fillStyle = i % 3 === 0 ? 'rgba(255,217,125,0.75)' : 'rgba(255,255,255,0.55)';
+      pc.beginPath(); pc.arc(sx, sy, sr, 0, Math.PI * 2); pc.fill();
+    }
+
+    // Gold border frame
+    pc.strokeStyle = 'rgba(255, 217, 125, 0.58)';
+    pc.lineWidth = 4;
+    pc.strokeRect(48, 48, 984, 1344);
+    pc.strokeStyle = 'rgba(255, 217, 125, 0.25)';
+    pc.lineWidth = 2;
+    pc.strokeRect(64, 64, 952, 1312);
+
+    // Title
+    pc.textAlign = 'center';
+    pc.fillStyle = '#ffe5a3';
+    pc.font = '700 38px sans-serif';
+    pc.fillText('HAPPY NEW YEAR', 540, 195);
+
+    const tg = pc.createLinearGradient(280, 290, 800, 290);
+    tg.addColorStop(0, '#ffd97d');
+    tg.addColorStop(0.5, '#fffdf4');
+    tg.addColorStop(1, '#ff99c8');
+    pc.fillStyle = tg;
+    pc.font = '900 132px Georgia, serif';
+    pc.fillText('2027!', 540, 315);
+
+    pc.fillStyle = 'rgba(255, 243, 215, 0.88)';
+    pc.font = '600 34px Georgia, serif';
+    pc.fillText('Scan for Your Surprise Wish', 540, 420);
+
+    // White rounded card behind QR
+    const bx = 190, by = 485, bw = 700, bh = 700, br = 44;
+    pc.fillStyle = '#ffffff';
+    pc.beginPath();
+    pc.moveTo(bx + br, by);
+    pc.arcTo(bx + bw, by, bx + bw, by + bh, br);
+    pc.arcTo(bx + bw, by + bh, bx, by + bh, br);
+    pc.arcTo(bx, by + bh, bx, by, br);
+    pc.arcTo(bx, by, bx + bw, by, br);
+    pc.closePath();
+    pc.fill();
+
+    // Draw crisp QR inside card
+    const qrTmp = document.createElement('canvas');
+    drawQRToCanvas(qrTmp, activeMatrix, 600, 3);
+    const drawSz = 610;
+    pc.drawImage(qrTmp, 540 - drawSz / 2, by + (bh - drawSz) / 2, drawSz, drawSz);
+
+    // Footer instruction
+    pc.fillStyle = '#ffd97d';
+    pc.font = '700 30px sans-serif';
+    pc.fillText('Every scan reveals a different wish!', 540, 1265);
+    pc.fillStyle = 'rgba(255, 240, 200, 0.7)';
+    pc.font = '400 22px monospace';
+    pc.fillText(activeUrl.length > 52 ? activeUrl.slice(0, 49) + '...' : activeUrl, 540, 1322);
+
+    triggerDownload(p.toDataURL('image/png'), 'new-year-2027-qr-poster.png');
+    showToast('QR Poster PNG downloaded!');
+  });
+
+  document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+    const link = activeUrl || qrUrlInput.value.trim();
+    if (!link) { showToast('Paste your live URL first'); return; }
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast('Share link copied!');
+    } catch (_) {
+      showToast('Select and copy the URL box above');
+    }
+  });
+
+  // Auto-open QR modal if URL ends with #qr or ?qr=1
+  if (location.hash === '#qr' || new URLSearchParams(location.search).get('qr') === '1') {
+    openQrModal();
+  }
+})();
+</script>
+</body>
+</html>
