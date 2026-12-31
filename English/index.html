@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#070b1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Happy New Year 2027 — Wishes by Udaykumar</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root {
+    --gold: #ffd97d;
+    --gold-deep: #f5b041;
+    --rose: #ff7eb3;
+    --cyan: #72efdd;
+    --glass-bg: rgba(13, 18, 45, 0.56);
+    --glass-border: rgba(255, 224, 150, 0.38);
+    --text-main: #fff9ee;
+    --text-soft: rgba(255, 244, 220, 0.84);
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-wish: Georgia, "Times New Roman", serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 18%, #2b154d 0%, #0e1436 48%, #050814 100%);
+    font-family: var(--font-ui);
+    color: var(--text-main);
+    user-select: none;
+  }
+
+  #sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    cursor: crosshair;
+  }
+
+  .top-bar {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: 14px;
+    right: 14px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    gap: 8px;
+  }
+
+  .audio-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+    position: relative;
+  }
+
+  .top-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: rgba(12, 16, 40, 0.66);
+    border: 1px solid rgba(255, 217, 125, 0.38);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff4d6;
+    font-family: var(--font-ui);
+    font-size: 0.79rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30), inset 0 0 12px rgba(255, 217, 125, 0.08);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .top-pill:hover {
+    background: rgba(255, 217, 125, 0.16);
+    border-color: rgba(255, 217, 125, 0.72);
+  }
+
+  .top-pill:active { transform: scale(0.96); }
+  .top-pill.active {
+    border-color: rgba(114, 239, 221, 0.75);
+    color: #dcfff9;
+  }
+
+  .icon-pill {
+    padding: 9px 11px;
+    font-size: 0.85rem;
+  }
+
+  /* Equalizer bars */
+  .eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    width: 12px;
+    flex-shrink: 0;
+  }
+  .eq span {
+    display: block;
+    width: 2.5px;
+    border-radius: 2px;
+    background: #ffd97d;
+    height: 4px;
+    transition: height 0.2s ease;
+  }
+  .top-pill.active .eq span {
+    background: #72efdd;
+    animation: eqBounce 0.75s ease-in-out infinite alternate;
+  }
+  .top-pill.active .eq span:nth-child(2) { animation-delay: 0.18s; }
+  .top-pill.active .eq span:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes eqBounce {
+    0% { height: 3px; }
+    100% { height: 12px; }
+  }
+
+  /* Compact audio menu popover */
+  .audio-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 228px;
+    padding: 12px;
+    border-radius: 18px;
+    background: rgba(14, 18, 46, 0.96);
+    border: 1px solid rgba(255, 217, 125, 0.42);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62);
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 30;
+  }
+  .audio-menu.open { display: flex; }
+  .audio-menu-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-transform: uppercase;
+    padding: 0 4px 4px;
+    border-bottom: 1px solid rgba(255, 217, 125, 0.18);
+  }
+  .track-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff6df;
+    font-family: var(--font-ui);
+    font-size: 0.80rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .track-opt:hover { background: rgba(255, 217, 125, 0.14); }
+  .track-opt.selected {
+    background: rgba(114, 239, 221, 0.14);
+    border-color: rgba(114, 239, 221, 0.58);
+    color: #d6fff8;
+  }
+  .track-sub {
+    font-size: 0.68rem;
+    color: rgba(255, 240, 200, 0.68);
+    line-height: 1.35;
+    padding: 2px 4px 0;
+  }
+
+  .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 16px 68px;
+    pointer-events: none;
+  }
+
+  .hero-spacer {
+    height: clamp(118px, 22vh, 194px);
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .wish-card {
+    pointer-events: auto;
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    padding: 26px 24px 20px;
+    border-radius: 26px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.56),
+      0 0 42px rgba(255, 204, 102, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    text-align: center;
+    overflow: hidden;
+    animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wish-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 28px;
+    padding: 1.5px;
+    background: linear-gradient(125deg, rgba(255, 217, 125, 0.68), rgba(255, 126, 179, 0.36), rgba(114, 239, 221, 0.45), rgba(255, 217, 125, 0.68));
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: shimmerBorder 7s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes shimmerBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(22px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255, 217, 125, 0.14);
+    border: 1px solid rgba(255, 217, 125, 0.38);
+    color: var(--gold);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-theme {
+    background: rgba(114, 239, 221, 0.12);
+    border-color: rgba(114, 239, 221, 0.38);
+    color: #b8fff3;
+  }
+
+  .wish-text-wrap {
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 0 2px;
+  }
+
+  .wish-text {
+    font-family: var(--font-wish);
+    font-size: clamp(1.12rem, 3.5vw, 1.42rem);
+    line-height: 1.55;
+    color: #fffaf0;
+    text-shadow: 0 2px 18px rgba(255, 210, 120, 0.25);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    user-select: text;
+    word-break: break-word;
+  }
+
+  .wish-text.swap-out {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    flex: 1 1 155px;
+    max-width: 240px;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ffe29a 0%, #f7b733 55%, #ff8c66 100%);
+    color: #201204;
+    box-shadow: 0 10px 26px rgba(247, 183, 51, 0.38);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 12px 32px rgba(247, 183, 51, 0.56);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff6e0;
+    border: 1px solid rgba(255, 232, 180, 0.34);
+  }
+
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .creator-sign {
+    margin-top: 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #ffd97d, #fff7dd, #ff99c8, #ffd97d);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: textShine 5s linear infinite;
+  }
+
+  @keyframes textShine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 220% 50%; }
+  }
+
+  .scan-note {
+    margin-top: 6px;
+    font-size: 0.74rem;
+    color: var(--text-soft);
+    opacity: 0.84;
+    line-height: 1.4;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    gap: 10px;
+  }
+
+  .tap-hint {
+    font-size: 0.74rem;
+    color: rgba(255, 240, 200, 0.70);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  }
+
+  /* QR Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(4, 7, 20, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    padding: 24px 20px 22px;
+    background: linear-gradient(160deg, rgba(22, 24, 58, 0.97), rgba(10, 14, 34, 0.99));
+    border: 1px solid rgba(255, 217, 125, 0.38);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .modal h2 {
+    font-family: var(--font-wish);
+    font-size: 1.28rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+    padding: 0 28px;
+    line-height: 1.38;
+  }
+
+  .modal p.sub {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .url-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .url-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 217, 125, 0.36);
+    background: rgba(0, 0, 0, 0.38);
+    color: #fff;
+    font-size: 0.83rem;
+    outline: none;
+  }
+
+  .url-input:focus { border-color: var(--gold); }
+
+  .qr-frame {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    margin-bottom: 12px;
+    min-width: 224px;
+    min-height: 224px;
+  }
+
+  .qr-frame canvas {
+    display: block;
+    width: 196px;
+    height: 196px;
+    image-rendering: pixelated;
+  }
+
+  .qr-msg {
+    font-size: 0.77rem;
+    color: #ffd6a5;
+    margin-bottom: 14px;
+    line-height: 1.48;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions .btn {
+    max-width: none;
+    flex: none;
+    padding: 11px 10px;
+    font-size: 0.82rem;
+  }
+
+  .modal-actions .btn-full { grid-column: 1 / -1; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(66px, calc(env(safe-area-inset-bottom) + 52px));
+    transform: translateX(-50%) translateY(16px);
+    z-index: 90;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(15, 22, 52, 0.94);
+    border: 1px solid rgba(255, 217, 125, 0.48);
+    color: #fff5da;
+    font-size: 0.83rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 440px) {
+    .wish-card { padding: 20px 16px 18px; border-radius: 22px; }
+    .wish-text-wrap { min-height: 120px; }
+    .btn { padding: 11px 14px; font-size: 0.84rem; }
+    .hero-spacer { height: clamp(114px, 21vh, 152px); }
+    .top-pill { padding: 8px 11px; font-size: 0.75rem; }
+    .icon-pill { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-label="Animated New Year 2027 fireworks with Udaykumar background"></canvas>
+
+<div class="top-bar">
+  <div class="audio-group">
+    <button id="audioBtn" class="top-pill" type="button" aria-label="Play or pause background music">
+      <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="audioLabel">Play Music</span>
+    </button>
+    <button id="audioMenuBtn" class="top-pill icon-pill" type="button" aria-label="Choose background music style" title="Change BGM / MP3">&#9835;</button>
+    <div id="audioMenu" class="audio-menu" role="menu">
+      <div class="audio-menu-title">Telugu Cinema BGM</div>
+      <button class="track-opt selected" data-track="flute" type="button">
+        <span>&#127926; Cinema Flute (Melody)</span><span>&#10003;</span>
+      </button>
+      <button class="track-opt" data-track="festive" type="button">
+        <span>&#129345; Festive Beat (Celebration)</span><span></span>
+      </button>
+      <button class="track-opt" id="customMp3Btn" type="button">
+        <span>&#128193; Load Telugu MP3...</span><span></span>
+      </button>
+      <input id="mp3FileInput" type="file" accept="audio/*" style="display:none">
+      <p class="track-sub">Original raga-inspired BGM built in. To play your own song for everyone who scans, set CUSTOM_SONG_URL in the file.</p>
+    </div>
+  </div>
+
+  <button id="qrBtnTop" class="top-pill" type="button">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7"></rect>
+      <rect x="14" y="3" width="7" height="7"></rect>
+      <rect x="3" y="14" width="7" height="7"></rect>
+      <path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h1v1h-1zM18 18h3v3h-3z"></path>
+    </svg>
+    <span>QR Code</span>
+  </button>
+</div>
+
+<main class="stage">
+  <div class="hero-spacer"></div>
+  <section class="wish-card" aria-live="polite">
+    <div class="badge-row">
+      <div class="badge badge-theme" id="themeBadge"></div>
+      <div class="badge" id="wishBadge"></div>
+    </div>
+    <div class="wish-text-wrap">
+      <p class="wish-text" id="wishText"></p>
+    </div>
+    <div class="actions">
+      <button id="nextWishBtn" class="btn btn-primary" type="button">
+        <span>&#10024; Get Another Wish</span>
+      </button>
+      <button id="copyWishBtn" class="btn btn-secondary" type="button">
+        <span>&#128203; Copy Wish</span>
+      </button>
+    </div>
+    <p class="creator-sign">✦  Warm wishes from Udaykumar  ✦</p>
+    <p class="scan-note">200 unique meaningful wishes — scan the same QR code again for a fresh surprise.</p>
+  </section>
+</main>
+
+<div class="bottom-bar">
+  <span class="tap-hint">&#10022; Tap sky for fireworks</span>
+  <span class="tap-hint" id="seenCounter"></span>
+</div>
+
+<div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="modal">
+    <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close">&times;</button>
+    <h2 id="qrTitle">Your One Permanent QR Code</h2>
+    <p class="sub">Anyone who scans gets a different meaningful New Year 2027 wish from Udaykumar.</p>
+
+    <div class="url-input-group">
+      <input id="qrUrlInput" class="url-input" type="url" placeholder="https://your-site.tiiny.site">
+      <button id="applyUrlBtn" class="btn btn-secondary" style="flex:0 0 auto; max-width:none; padding:10px 14px; font-size:0.8rem;" type="button">Update</button>
+    </div>
+
+    <div class="qr-frame">
+      <canvas id="qrCanvas" width="320" height="320"></canvas>
+    </div>
+
+    <p class="qr-msg" id="qrStatus"></p>
+
+    <div class="modal-actions">
+      <button id="dlQrBtn" class="btn btn-secondary" type="button">Download QR PNG</button>
+      <button id="dlPosterBtn" class="btn btn-primary" type="button">Download Poster</button>
+      <button id="copyLinkBtn" class="btn btn-secondary btn-full" type="button">Copy Share Link</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<audio id="customAudio" loop preload="none"></audio>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     CUSTOM SONG SETUP (Optional):
+     To play your own hosted MP3 song (e.g., uploaded as song.mp3 in the same
+     folder on Netlify / GitHub Pages), set CUSTOM_SONG_URL = "song.mp3" or
+     paste a direct https://... MP3 URL below. Leave "" to use the built-in
+     original Telugu-cinema-style BGM (Cinema Flute & Festive Beat).
+     ========================================================================= */
+  const CUSTOM_SONG_URL = "";
+  const CREATOR_NAME = "Udaykumar";
+
+  const THEMES = ["Fresh Starts", "Inner Peace", "Personal Growth", "Work & Success", "Love & Friendship", "Family & Home", "Health & Rest", "Kindness & Gratitude", "Courage & Dreams", "Hope & Wisdom"];
+  const WISHES = ["Let 2027 be the year you stop carrying apologies for mistakes you have already outgrown.", "May the dust of yesterday settle peacefully behind you so you can breathe fresh air into tomorrow.", "Wishing you the wisdom to forgive the versions of yourself that were still figuring things out.", "Enter 2027 empty-handed of old grudges, so there is room to hold what truly matters.", "May every unfinished sentence from last year turn into a wiser paragraph in the next.", "Here is to trading the weight of \"what if\" for the quiet freedom of \"let's begin.\"", "May you untangle yourself from past expectations and design days that genuinely feel like yours.", "Wishing you a gentle reset—not a rushed reinvention, just an honest return to who you are.", "May the regrets you replay lose their volume while the lessons you earned shine louder.", "Step into 2027 knowing that starting over is never failure; it is proof you refused to stay stuck.", "May the knots that exhausted you in 2026 quietly loosen one patient day at a time.", "Here is to closing tabs in your mind that stopped helping you grow months ago.", "Wishing you clean-slate energy paired with the maturity to keep only what feeds your soul.", "May every goodbye from the past year reveal why your hands needed to be free.", "Enter this new calendar without rushing to outrun your shadow—walk alongside your story with grace.", "May you release the urge to fix yesterday and pour that energy into building a steadier today.", "Wishing you the quiet relief of realizing you do not need to prove yourself to the past anymore.", "May 2027 feel like stepping out of a noisy room into a sunlit garden where you can think clearly.", "Here is to keeping the warmth of old memories without letting them lock you inside old routines.", "May the year ahead remind you that every season sheds leaves so stronger roots can take hold.", "May your mind feel less like a crowded station and more like a quiet harbor this year.", "Wishing you the discipline to mute noise that steals your peace before it ever reaches your spirit.", "May 2027 teach you that rest is not something you must earn by burning out first.", "Here is to unanswered messages waiting until morning while you guard your evenings without guilt.", "May your nerves finally recognize safety, stillness, and days without constant urgency.", "Wishing you calm judgment when everyone around you chooses panic or haste.", "May silence stop feeling awkward and start feeling like the luxury your soul has been craving.", "Let 2027 replace hurried decisions with steady breath and unshakable clarity.", "May you learn to tell the difference between problems that need solving and thoughts that just need passing.", "Wishing you mornings that unfold slowly, with thoughts that cheer for you instead of scolding you.", "May peace become your default setting, not just a souvenir you pick up on weekends.", "Here is to saying \"not right now\" cleanly, warmly, and without a paragraph of excuses.", "May every heavy afternoon dissolve into an evening that feels safe, quiet, and entirely yours.", "Wishing you fewer loops of overthinking and more trust in your own first honest instinct.", "May you protect your focus the way you protect your valuables—only lending it to what deserves it.", "Let this year soften the sharp edges of perfectionism until \"good enough\" feels genuinely peaceful.", "May your joy never depend on whether everyone agrees with your pace or understands your path.", "Wishing you pockets of calm so deep that even traffic, delays, and detours cannot rattle you.", "May you sleep through the night free of tomorrow's rehearsals and wake ready for today's reality.", "Here is to carrying a quiet inner compass that points steadily toward honesty and ease.", "May 2027 be the year your actions finally match the respect you secretly owe yourself.", "Wishing you the humility to stay a beginner whenever a bigger life asks you to learn.", "May you notice how much you have matured by how differently you react to old triggers.", "Here is to choosing self-respect over momentary applause, even when nobody is watching.", "May every uncomfortable stretch this year introduce you to a stronger, kinder version of you.", "Wishing you curiosity that outlives certainty and courage that outlives self-doubt.", "May you stop shrinking your voice just to make small rooms feel comfortable.", "Let 2027 sharpen your discernment so you invest heart and energy where both are valued.", "May your private habits build a life that needs no exaggeration to look extraordinary.", "Wishing you honest mentors, challenging books, and conversations that rearrange how you see the world.", "May you outgrow the need to be liked by everyone and earn the trust of yourself instead.", "Here is to keeping the promises you whisper to yourself when no one else is keeping score.", "May every setback sharpen your wisdom instead of hardening your heart.", "Wishing you the bravery to ask better questions rather than clinging to borrowed answers.", "May you discover a talent in 2027 that surprises even the people who know you best.", "Let consistency carry you farther this year than bursts of fleeting motivation ever could.", "May you honor your boundaries warmly, teaching others how to meet you with real respect.", "Wishing you pride in the quiet discipline nobody sees, because that is where character grows.", "May you celebrate small consistency just as loudly as you celebrate headline achievements.", "Here is to evolving at a pace that feels honest, sustainable, and deeply aligned with your values.", "May your skills finally sit in rooms where their true value is recognized without begging.", "Wishing you work that stretches your mind without draining the spark from your eyes.", "May 2027 turn months of unseen preparation into results that speak quietly and clearly for themselves.", "Here is to fair rewards, principled leaders, and teammates who lift each other higher.", "May your ideas find the exact listeners who know how to help them become real.", "Wishing you sharp focus during work hours and complete presence once you shut down for the day.", "May financial stability grow steadily this year until money brings options instead of anxiety.", "Let 2027 teach you to build wealth that buys time, dignity, and generous peace of mind.", "May every risk you calculate wisely pay back in confidence, skill, and meaningful opportunity.", "Wishing you clients, colleagues, and collaborators who honor commitments and speak with integrity.", "May your reputation for reliability open conversations long before your resume enters the room.", "Here is to solving hard problems cleanly and leaving every project better than you found it.", "May you never mistake being busy for making real progress toward the future you want.", "Wishing you breakthroughs that come from patience, curiosity, and thoughtful execution.", "May your income rise alongside your wisdom, your savings outpace surprises, and your generosity never shrink.", "Let 2027 replace burnout cycles with focused sprints and proud, restorative finish lines.", "May you find mentors who challenge your thinking and peers who genuinely cheer your wins.", "Wishing you the clarity to recognize a dead end early and pivot with zero shame.", "May your craft deepen this year until excellence feels less like strain and more like flow.", "Here is to ending 2027 proud not just of what you earned, but of who you stayed while earning it.", "May you be loved loudly on your best days and steadily held on the ones you cannot explain.", "Wishing you friendships where silence feels safe, honesty lands softly, and loyalty needs no reminder.", "May 2027 bring people into your circle who celebrate your wins without secret envy.", "Here is to conversations that run past midnight and leave both hearts feeling lighter than before.", "May love find you in thoughtful details—a checked-in message, a shared umbrella, a remembered story.", "Wishing you relationships where you never have to translate your feelings to be heard.", "May you attract hearts that match your effort and give you back the warmth you pour out.", "Let 2027 replace one-sided connections with bonds built on mutual care and real presence.", "May every misunderstanding this year dissolve through listening rather than winning the argument.", "Wishing you laughter so effortless with your favorite people that hours disappear like minutes.", "May the friends who stood quietly beside your rough days get to toast your brightest nights.", "Here is to saying \"I appreciate you\" out loud before life gets busy enough to swallow the moment.", "May romance, companionship, and deep affection arrive gently and feel like coming home.", "Wishing you partners and friends who guard your name gently when you are not in the room.", "May you never again mistake crumbs of attention for the feast of genuine devotion.", "Let this year knit tighter knots with the few real souls who truly know your heart.", "May forgiveness bridge small distances quickly before pride turns them into walls.", "Wishing you phone calls that begin with \"just wanted to hear your voice\" and end with joy.", "May the love you share in 2027 grow steadier with time instead of fading with routine.", "Here is to being deeply known, gently challenged, and unconditionally welcomed by your people.", "May the walls of your home soak up far more laughter than tension through every month of 2027.", "Wishing your family health strong enough to enjoy every meal, festival, and ordinary evening together.", "May elders in your life feel honored, unhurried, and surrounded by attentive love all year.", "Here is to kitchen aromas that summon memories and dinner tables where phones stay face down.", "May distances between loved ones shrink into more visits, warmer hugs, and fewer missed milestones.", "Wishing every generation under your roof patience for each other's quirks and pride in shared roots.", "May your home always be the place where heavy shoulders drop the moment the door closes.", "Let 2027 protect the people you pray for silently before you ever pray for yourself.", "May childhood curiosity, adult wisdom, and elder grace blend harmoniously around your table.", "Wishing you weekends spent building small family traditions that turn into lifelong stories.", "May every homecoming this year feel sweeter than the journey it took to get there.", "Here is to sibling teasing, parent blessings, and quiet moments of gratitude for who raised you.", "May financial ease take pressure off family plans so togetherness stays pure and light.", "Wishing your loved ones safe travels across every road, train, and sky that brings them near.", "May disagreements inside your home always end with softer voices and stronger understanding.", "Let every corner of your living space reflect comfort, warmth, and the life you are proud to build.", "May you capture more candid photos of ordinary family smiles—those become the real treasures.", "Wishing your family collective resilience during storms and shared celebration in every small win.", "May no loved one in your circle ever feel unseen, rushed, or unappreciated this year.", "Here is to building a sanctuary at home that steadies everyone who steps inside.", "May your body feel like a trusted teammate in 2027—strong, steady, and cared for daily.", "Wishing you energy that lasts past the afternoon without borrowing tomorrow's strength.", "May every glass of water, unhurried walk, and full night's sleep quietly compound into vitality.", "Here is to nourishing meals cooked with care rather than stress-driven habits on the run.", "May your back ease, your breath deepen, and your stamina grow week by patient week.", "Wishing you medical reports filled with relief and habits that keep you feeling young inside.", "May movement become a celebration of what your body can do, never a punishment for how it looks.", "Let 2027 reward you with lighter mornings, clearer eyes, and calm, steady heartbeats.", "May you listen early to tired signals before exhaustion has to shout for your attention.", "Wishing you sunlight on your face every morning and fresh air that resets tired thoughts.", "May consistency with gentle daily movement outperform every exhausting resolution by March.", "Here is to stretching out tension, unclenching your jaw, and letting your shoulders drop today.", "May healing reach every lingering ache—physical or quiet—with patient, unmistakable progress.", "Wishing you fewer hours staring at glowing screens and more time feeling real seasons shift.", "May your routines support your longevity so you stay strong for the future dreams you are planting.", "Let 2027 make health feel simple again: good food, deep rest, steady motion, and light laughter.", "May every step outside clear your head and remind your lungs how good it feels to breathe deep.", "Wishing you immunity that stays steady and recovery that comes swiftly whenever life slows you down.", "May you treat your own wellness with the same tenderness you give someone you love dearly.", "Here is to waking up in December 2027 feeling genuinely stronger than you did when the year began.", "May you notice the tiny miracles hidden in ordinary days before they quietly pass by.", "Wishing you strangers who hold elevators, return lost kindness, and restore faith in humanity.", "May the quiet warmth you leave behind in small encounters return to you multiplied when least expected.", "Here is to savoring the first sip, the cool breeze after rain, and the warmth of good light.", "May gratitude train your eyes to spot abundance even while you work toward bigger goals.", "Wishing you the joy of giving help cleanly, without needing recognition or repayment.", "May small acts of courtesy become your signature everywhere your shoes carry you this year.", "Let 2027 fill your camera roll with sunsets, street laughter, proud plates of food, and real joy.", "May you speak to service workers, neighbors, and elders with warmth that brightens their whole shift.", "Wishing you pleasant detours that introduce you to a favorite café, book, song, or view.", "May your sense of humor rescue you from awkward days and turn minor hassles into funny tales.", "Here is to appreciating the ordinary comforts you once wished for during harder seasons.", "May every compliment you offer be specific, honest, and spoken right when someone needs it.", "Wishing you playlists that lift dull commutes and rainstorms that arrive right when you are cozy indoors.", "May your generosity never run dry—and may life keep refilling your cup just as thoughtfully.", "Let wonder stay alive inside you no matter how busy, practical, or grown-up life demands you be.", "May you find delight in learning a small useless fact, trying a new dish, or watching clouds move.", "Wishing you moments where you pause mid-day and realize, \"Right now is actually really good.\"", "May your presence lower the stress in every room simply because you carry kindness easily.", "Here is to ending more evenings thankful for small mercies than frustrated by minor flaws.", "May 2027 reward you for finally pressing send on the idea you have been drafting for years.", "Wishing you the guts to apply, audition, travel, or start before you feel completely ready.", "May your curiosity lead you toward stamps in new places and stories that stretch your worldview.", "Here is to choosing a bold attempt with honest lessons over a safe regret that lingers for decades.", "May you walk into intimidating opportunities remembering that everyone confident started scared once.", "Wishing you creative sparks that refuse to stay trapped in notebooks and turn into real creations.", "May fear still visit when a dream matters—and may you smile, pack it politely, and go anyway.", "Let 2027 prove that one brave decision in January can redirect the entire arc of a decade.", "May you build something meaningful this year that carries your heart long after the trend fades.", "Wishing you roads that surprise you with views no map ever promised to show.", "May your ambition stay rooted in joy rather than comparison with someone else's highlight reel.", "Here is to trying the hobby you secretly admire even if your first attempt looks wonderfully clumsy.", "May you outsmart hesitation by taking the smallest possible action before doubt finishes talking.", "Wishing you mentors who hand you lanterns and adventures that teach you to trust your own feet.", "May your dreams adapt boldly as you grow, never trapped inside what an older you settled for.", "Let 2027 surprise you with proof that your reach has quietly grown wider than your doubts.", "May you invest in memories that appreciate in meaning every single year you look back at them.", "Wishing you the freedom to reinvent a corner of your life purely because joy invited you to.", "May you stop rehearsing every possible failure and start picturing how good it feels to try.", "Here is to meeting 2027 halfway—bold heart, open eyes, steady hands, ready for liftoff.", "May you trust that what is meant to stay will never require you to lose yourself to keep it.", "Wishing you divine timing—where delayed answers reveal themselves as quiet protection and better fit.", "May every seed of patience you watered in silence push through the soil when its season arrives.", "Here is to remembering during hard weeks that storms pass, moods shift, and light always returns.", "May your character stay tender even if the world occasionally rewards people for turning cold.", "Wishing you perspective that tells you quickly what will matter in five years and what will not.", "May you greet uncertain tomorrows not with dread, but with quiet faith in your ability to adapt.", "Let 2027 teach you that slow growth builds the deepest trunks and survives the fiercest winds.", "May your intuition grow unmistakable until you move toward right decisions with effortless calm.", "Wishing you hope that survives realistic planning—grounded, resilient, and impossible to dim.", "May you recognize true luck: prepared hands meeting a generous moment at exactly the right hour.", "Here is to carrying empathy for others without absorbing every storm they pass through.", "May every detour this year eventually make complete sense from the vantage point of December.", "Wishing you the grace to stay teachable in victory and unbreakable in disappointment.", "May your faith in goodness hold steady, quietly lighting corners for people who feel lost.", "Let 2027 remind you that joy is not a destination waiting ahead; it is how you travel there.", "May you balance ambition with contentment so you can dream big without feeling poor today.", "Wishing you gentle closures, unmistakable green lights, and wisdom to honor both equally.", "May the story you write across these twelve months be one you would gladly read aloud to your younger self.", "May 2027 arrive softly, stretch brightly, teach gently, and leave you grateful for every single breath you lived."];
+  const STORAGE_KEY = 'ny2027_en_200_v1';
+
+  const UI = {
+    audioOff: "Play Music",
+    audioOnFlute: "Cinema Flute",
+    audioOnFestive: "Festive Beat",
+    audioOnCustom: "Custom Song",
+    badgeFmt: "Wish #{n} of {t}",
+    unlockedFmt: "{s}/{t} unlocked",
+    copySuffix: " — Happy New Year 2027! Warm wishes from Udaykumar",
+    copiedMsg: "Wish copied to clipboard!",
+    copyFallback: "Press and hold text to copy",
+    heroSub: "HAPPY NEW YEAR",
+    heroBy: "✦  Udaykumar  ✦",
+    posterSub: "Scan for Your Surprise Wish (200 Wishes)",
+    posterBy: "✦  Wishes from Udaykumar  ✦",
+    posterFooter: "Every scan reveals a different wish!",
+    qrEmptyMsg: "Upload this file online (rename to index.html on tiiny.host or app.netlify.com/drop), then paste your live https:// link above.",
+    qrReadyMsg: "Ready! Scan with your phone camera to test. Every scan shows a new wish.",
+    qrPasteToast: "Paste your live URL first",
+    qrFilePrefix: "new-year-2027-udaykumar-english",
+    linkCopied: "Share link copied!",
+    qrBoxLine1: "Paste your live",
+    qrBoxLine2: "https:// link above",
+    fontCanvas: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    mp3LoadedToast: "Custom MP3 loaded! Playing...",
+    mp3FailToast: "MP3 could not play — playing built-in Cinema Flute BGM",
+  };
+
+  /* ========== 1. 200 NON-REPEATING WISHES ========== */
+  let currentWishIndex = -1;
+  let seenCount = 0;
+  let memState = { deck: [], last: -1, seen: 0 };
+
+  function cryptoRandomInt(max) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  function shuffleDeck(excludeFirst) {
+    const arr = Array.from({ length: WISHES.length }, (_, i) => i);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = cryptoRandomInt(i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    if (excludeFirst >= 0 && arr[0] === excludeFirst && arr.length > 1) {
+      const swapIdx = 1 + cryptoRandomInt(arr.length - 1);
+      [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+    }
+    return arr;
+  }
+
+  function loadDeckState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.deck) && typeof parsed.last === 'number') return parsed;
+      }
+    } catch (_) {}
+    return memState;
+  }
+
+  function saveDeckState(state) {
+    memState = state;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function pullNextWish() {
+    const state = loadDeckState();
+    if (!state.deck || state.deck.length === 0) {
+      state.deck = shuffleDeck(state.last);
+      state.seen = 0;
+    }
+    const idx = state.deck.shift();
+    state.last = idx;
+    state.seen = Math.min(WISHES.length, WISHES.length - state.deck.length);
+    saveDeckState(state);
+    currentWishIndex = idx;
+    seenCount = state.seen;
+    return idx;
+  }
+
+  const wishTextEl = document.getElementById('wishText');
+  const wishBadgeEl = document.getElementById('wishBadge');
+  const themeBadgeEl = document.getElementById('themeBadge');
+  const seenCounterEl = document.getElementById('seenCounter');
+
+  function renderWish(animate = false) {
+    const idx = pullNextWish();
+    const themeIdx = Math.floor(idx / 20);
+    const updateDom = () => {
+      wishTextEl.textContent = '\u201C' + WISHES[idx] + '\u201D';
+      themeBadgeEl.textContent = THEMES[themeIdx] || THEMES[0];
+      wishBadgeEl.textContent = UI.badgeFmt.replace('{n}', idx + 1).replace('{t}', WISHES.length);
+      seenCounterEl.textContent = UI.unlockedFmt.replace('{s}', seenCount).replace('{t}', WISHES.length);
+      wishTextEl.classList.remove('swap-out');
+    };
+    if (animate) {
+      wishTextEl.classList.add('swap-out');
+      setTimeout(updateDom, 220);
+    } else updateDom();
+  }
+  renderWish(false);
+
+  /* ========== 2. FIREWORKS + PERSONALIZED "UDAYKUMAR" BACKGROUND CANVAS ========== */
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, DPR = 1;
+
+  const PALETTES = [
+    ['#ffd97d', '#ffb347', '#fff2c2'],
+    ['#ff7eb3', '#ff4d94', '#ffd1e6'],
+    ['#72efdd', '#48bfe3', '#d0fff9'],
+    ['#c77dff', '#e0aaff', '#ff99c8'],
+    ['#ffe66d', '#4ecdc4', '#ffffff'],
+    ['#ff9f1c', '#ffbf69', '#fff3b0']
+  ];
+
+  let stars = [], bokeh = [], sparkles = [], rockets = [], particles = [];
+
+  function initAmbient() {
+    stars = Array.from({ length: Math.min(130, Math.floor((W * H) / 7500)) }, () => ({
+      x: Math.random() * W, y: Math.random() * H * 0.88,
+      r: Math.random() * 1.6 + 0.35, a: Math.random() * 0.65 + 0.25,
+      speed: Math.random() * 0.0024 + 0.0008, phase: Math.random() * Math.PI * 2
+    }));
+    bokeh = Array.from({ length: 16 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 28 + 12, vy: -(Math.random() * 0.22 + 0.06),
+      vx: (Math.random() - 0.5) * 0.14, a: Math.random() * 0.068 + 0.024,
+      hue: Math.random() > 0.35 ? '255, 217, 125' : '255, 138, 190'
+    }));
+    sparkles = Array.from({ length: 44 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 2.2 + 0.8, vy: -(Math.random() * 0.55 + 0.18),
+      vx: (Math.random() - 0.5) * 0.3, phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initAmbient();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function launchRocket(tx, ty) {
+    const startX = tx !== undefined ? tx + (Math.random() - 0.5) * 90 : W * (0.12 + Math.random() * 0.76);
+    const targetX = tx !== undefined ? tx : startX + (Math.random() - 0.5) * 70;
+    const targetY = ty !== undefined ? Math.max(48, Math.min(ty, H * 0.72)) : H * (0.12 + Math.random() * 0.36);
+    const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    rockets.push({
+      x: startX, y: H + 10, tx: targetX, ty: targetY,
+      vx: (targetX - startX) / 42,
+      vy: -(Math.sqrt(Math.max(200, (H - targetY) * 0.27)) + 4.5),
+      color: pal[0], pal, style: Math.floor(Math.random() * 4), trail: []
+    });
+  }
+
+  function burst(x, y, pal, style) {
+    const count = style === 2 ? 64 : style === 1 ? 68 : 74;
+    for (let i = 0; i < count; i++) {
+      const ang = style === 2 ? (i / count) * Math.PI * 2 : Math.random() * Math.PI * 2;
+      const spd = style === 2 ? 3.8 + Math.random() * 0.5 : style === 1 ? Math.random() * 3.8 + 1.0 : Math.random() * 5.2 + 0.9;
+      particles.push({
+        x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        alpha: 1, decay: style === 1 ? 0.0085 + Math.random() * 0.005 : 0.012 + Math.random() * 0.009,
+        gravity: style === 1 ? 0.095 : 0.055, drag: style === 1 ? 0.968 : 0.975,
+        size: style === 1 ? 2.1 : 2.3 + Math.random() * 1.1,
+        color: pal[Math.floor(Math.random() * pal.length)],
+        twinkle: style === 3 && Math.random() > 0.35, trail: []
+      });
+    }
+    if (style === 2 || Math.random() > 0.55) {
+      const inner = 26, c2 = pal[1] || '#fff';
+      for (let i = 0; i < inner; i++) {
+        const ang = (i / inner) * Math.PI * 2;
+        particles.push({
+          x, y, vx: Math.cos(ang) * 2.0, vy: Math.sin(ang) * 2.0,
+          alpha: 1, decay: 0.018, gravity: 0.03, drag: 0.972,
+          size: 1.8, color: c2, twinkle: false, trail: []
+        });
+      }
+    }
+  }
+
+  function launchSalvo(count = 4) {
+    for (let i = 0; i < count; i++) setTimeout(() => launchRocket(), i * 190);
+  }
+
+  /* Drifting diagonal "UDAYKUMAR" sky watermark + bottom giant glow */
+  function drawNameBackdrop(t) {
+    const isNarrow = W < 520;
+    ctx.save();
+
+    // 1. Diagonal tiled shimmering watermark across entire night sky
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-0.34);
+    const tileFont = isNarrow ? 20 : 26;
+    ctx.font = `700 ${tileFont}px Georgia, "Times New Roman", serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const label = `${CREATOR_NAME.toUpperCase()}  \u2726  2027`;
+    const stepX = isNarrow ? 270 : 350;
+    const stepY = isNarrow ? 112 : 132;
+    const driftX = (t * 0.018) % stepX;
+    const driftY = (t * 0.008) % stepY;
+    const span = Math.max(W, H) * 1.15;
+    const alphaWave = 0.085 + 0.03 * Math.sin(t * 0.0014);
+    ctx.fillStyle = `rgba(255, 217, 125, ${alphaWave.toFixed(3)})`;
+    for (let y = -span; y <= span; y += stepY) {
+      const rowShift = (Math.round(y / stepY) % 2) * (stepX / 2);
+      for (let x = -span; x <= span; x += stepX) {
+        ctx.fillText(label, x + driftX + rowShift, y + driftY);
+      }
+    }
+    ctx.restore();
+
+    // 2. Large atmospheric glowing "UDAYKUMAR" silhouette at bottom horizon
+    const bigSize = isNarrow ? Math.min(54, W * 0.13) : Math.min(118, W * 0.095);
+    const bGrad = ctx.createLinearGradient(W * 0.2, H, W * 0.8, H);
+    bGrad.addColorStop(0, 'rgba(255, 217, 125, 0.07)');
+    bGrad.addColorStop(0.5, 'rgba(255, 232, 180, 0.18)');
+    bGrad.addColorStop(1, 'rgba(255, 143, 177, 0.07)');
+    ctx.font = `900 ${bigSize}px Georgia, "Times New Roman", serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillStyle = bGrad;
+    ctx.shadowColor = 'rgba(255, 200, 100, 0.32)';
+    ctx.shadowBlur = 22;
+    ctx.fillText(CREATOR_NAME.toUpperCase(), W / 2, H - (isNarrow ? 34 : 26), W - 24);
+
+    ctx.restore();
+  }
+
+  function drawHeroTypography(t) {
+    const isNarrow = W < 500;
+    const centerX = W / 2;
+    const topY = isNarrow ? Math.max(98, H * 0.145) : Math.max(106, H * 0.155);
+    const subSize = isNarrow ? Math.max(14, Math.min(19, W * 0.045)) : Math.min(26, W * 0.026);
+    const yearSize = isNarrow ? Math.max(48, Math.min(66, W * 0.158)) : Math.min(86, W * 0.086);
+    const bySize = isNarrow ? Math.max(13, Math.min(16, W * 0.038)) : Math.min(20, W * 0.019);
+
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.font = `700 ${subSize}px ${UI.fontCanvas}`;
+    ctx.fillStyle = 'rgba(255, 232, 178, 0.95)';
+    ctx.shadowColor = 'rgba(255, 198, 95, 0.65)';
+    ctx.shadowBlur = 16;
+    ctx.fillText(UI.heroSub, centerX, topY - yearSize * 0.64, W - 28);
+
+    const sweep = ((t * 0.00055) % 1.8) - 0.4;
+    const grad = ctx.createLinearGradient(centerX - 180, topY, centerX + 180, topY);
+    grad.addColorStop(0, '#ffd97d');
+    grad.addColorStop(Math.max(0.05, Math.min(0.95, sweep - 0.16)), '#ffb347');
+    grad.addColorStop(Math.max(0.08, Math.min(0.98, sweep)), '#fffdf5');
+    grad.addColorStop(Math.max(0.11, Math.min(0.99, sweep + 0.16)), '#ff8fb1');
+    grad.addColorStop(1, '#ffd97d');
+
+    ctx.font = `900 ${yearSize}px Georgia, "Times New Roman", serif`;
+    ctx.shadowColor = 'rgba(255, 190, 92, 0.72)';
+    ctx.shadowBlur = 32 + Math.sin(t * 0.003) * 8;
+    ctx.fillStyle = grad;
+    ctx.fillText('2027!', centerX, topY);
+
+    // Shimmering name line right below 2027!
+    const nameGrad = ctx.createLinearGradient(centerX - 150, topY + 40, centerX + 150, topY + 40);
+    nameGrad.addColorStop(0, '#ffd97d');
+    nameGrad.addColorStop(0.5, '#fffdf4');
+    nameGrad.addColorStop(1, '#72efdd');
+    ctx.font = `700 ${bySize}px ${UI.fontCanvas}`;
+    ctx.fillStyle = nameGrad;
+    ctx.shadowColor = 'rgba(255, 217, 125, 0.60)';
+    ctx.shadowBlur = 14;
+    ctx.fillText(UI.heroBy, centerX, topY + yearSize * 0.56, W - 26);
+
+    for (let i = 0; i < 4; i++) {
+      const a = t * 0.0012 + (i * Math.PI) / 2;
+      const gx = centerX + Math.cos(a) * (isNarrow ? 108 : 168);
+      const gy = topY + Math.sin(a * 2) * 18;
+      const gs = 2.5 + Math.sin(t * 0.006 + i * 2) * 1.5;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = '#ffffff';
+      ctx.fillStyle = '#fff9df';
+      ctx.beginPath();
+      ctx.moveTo(gx, gy - gs * 2); ctx.lineTo(gx + gs * 0.55, gy - gs * 0.55);
+      ctx.lineTo(gx + gs * 2, gy); ctx.lineTo(gx + gs * 0.55, gy + gs * 0.55);
+      ctx.lineTo(gx, gy + gs * 2); ctx.lineTo(gx - gs * 0.55, gy + gs * 0.55);
+      ctx.lineTo(gx - gs * 2, gy); ctx.lineTo(gx - gs * 0.55, gy - gs * 0.55);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  let lastLaunch = 0;
+  function animate(t) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, 'rgba(13, 12, 38, 0.30)');
+    bg.addColorStop(0.55, 'rgba(18, 16, 48, 0.28)');
+    bg.addColorStop(1, 'rgba(5, 8, 22, 0.32)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawNameBackdrop(t);
+
+    for (const s of stars) {
+      const tw = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+      ctx.fillStyle = `rgba(255, 248, 225, ${(s.a * tw).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const b of bokeh) {
+      b.y += b.vy; b.x += b.vx;
+      if (b.y < -b.r * 2) { b.y = H + b.r * 2; b.x = Math.random() * W; }
+      ctx.fillStyle = `rgba(${b.hue}, ${b.a})`;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const sp of sparkles) {
+      sp.y += sp.vy; sp.x += sp.vx + Math.sin(t * 0.0016 + sp.phase) * 0.22;
+      if (sp.y < -12) { sp.y = H + 10; sp.x = Math.random() * W; }
+      const alpha = 0.35 + 0.55 * Math.abs(Math.sin(t * 0.003 + sp.phase));
+      ctx.fillStyle = `rgba(255, 225, 130, ${alpha.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    if (t - lastLaunch > 860 + Math.random() * 520) {
+      lastLaunch = t; launchRocket();
+      if (Math.random() > 0.62) setTimeout(() => launchRocket(), 230);
+    }
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.trail.push({ x: r.x, y: r.y });
+      if (r.trail.length > 7) r.trail.shift();
+      r.x += r.vx; r.y += r.vy; r.vy += 0.085;
+      for (let j = 0; j < r.trail.length; j++) {
+        ctx.fillStyle = r.color; ctx.globalAlpha = (j / r.trail.length) * 0.7;
+        ctx.beginPath(); ctx.arc(r.trail[j].x, r.trail[j].y, 2.0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = '#fff9e6';
+      ctx.beginPath(); ctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2); ctx.fill();
+      if (r.y <= r.ty || r.vy >= -0.4) { burst(r.x, r.y, r.pal, r.style); rockets.splice(i, 1); }
+    }
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > 4) p.trail.shift();
+      p.vx *= p.drag; p.vy *= p.drag; p.vy += p.gravity;
+      p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
+      if (p.alpha <= 0.02) { particles.splice(i, 1); continue; }
+      const flicker = p.twinkle ? (Math.random() > 0.35 ? 1 : 0.25) : 1;
+      ctx.globalAlpha = p.alpha * flicker;
+      ctx.strokeStyle = p.color; ctx.lineWidth = p.size * 0.8;
+      if (p.trail.length > 1) {
+        ctx.beginPath(); ctx.moveTo(p.trail[0].x, p.trail[0].y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.68, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    drawHeroTypography(t);
+    requestAnimationFrame(animate);
+  }
+
+  launchSalvo(3);
+  requestAnimationFrame(animate);
+
+  canvas.addEventListener('pointerdown', (e) => {
+    launchRocket(e.clientX, e.clientY);
+    if (audioEnabled && currentTrack !== 'custom') playCinemaFlourish();
+  });
+
+  /* ========== 3. CINEMATIC TELUGU-FILM-STYLE BGM ENGINE (ORIGINAL SYNTH + MP3) ========== */
+  let audioCtx = null, masterGain = null, fxSend = null, noiseBuf = null;
+  let audioEnabled = false, bgmTimer = null, stepIdx = 0, lastFluteFreq = 0;
+  let currentTrack = CUSTOM_SONG_URL ? 'custom' : 'flute'; // 'flute' | 'festive' | 'custom'
+  let customObjectUrl = '';
+  const customAudio = document.getElementById('customAudio');
+
+  function initAudioEngine() {
+    if (audioCtx) {
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -16;
+    comp.knee.value = 18;
+    comp.ratio.value = 4;
+    comp.attack.value = 0.015;
+    comp.release.value = 0.22;
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.72;
+    masterGain.connect(comp);
+    comp.connect(audioCtx.destination);
+
+    // Warm cinema-hall delay/echo bus
+    fxSend = audioCtx.createGain();
+    fxSend.gain.value = 0.45;
+    const delay = audioCtx.createDelay(1.0);
+    delay.delayTime.value = 0.34;
+    const dFilter = audioCtx.createBiquadFilter();
+    dFilter.type = 'lowpass';
+    dFilter.frequency.value = 2200;
+    const fb = audioCtx.createGain();
+    fb.gain.value = 0.30;
+    const wet = audioCtx.createGain();
+    wet.gain.value = 0.36;
+
+    fxSend.connect(delay);
+    delay.connect(dFilter);
+    dFilter.connect(fb);
+    fb.connect(delay);
+    dFilter.connect(wet);
+    wet.connect(masterGain);
+
+    // 1s white-noise buffer for breath, tabla snap & ghungroo shimmer
+    const len = audioCtx.sampleRate;
+    noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  }
+
+  /* Lush orchestral string ensemble pad */
+  function playStringPad(freqs, dur, vol = 0.065) {
+    if (!audioCtx || !masterGain) return;
+    const now = audioCtx.currentTime;
+    const filt = audioCtx.createBiquadFilter();
+    filt.type = 'lowpass';
+    filt.frequency.setValueAtTime(520, now);
+    filt.frequency.linearRampToValueAtTime(1120, now + dur * 0.42);
+    filt.frequency.linearRampToValueAtTime(560, now + dur);
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + Math.min(0.45, dur * 0.25));
+    g.gain.setValueAtTime(vol * 0.92, now + dur * 0.72);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.18);
+
+    filt.connect(g);
+    g.connect(masterGain);
+    g.connect(fxSend);
+
+    freqs.forEach((f, idx) => {
+      [-7, 7].forEach((det) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, now);
+        osc.detune.setValueAtTime(det, now);
+        osc.connect(filt);
+        osc.start(now);
+        osc.stop(now + dur + 0.22);
+      });
+      if (idx === 0) {
+        const sub = audioCtx.createOscillator();
+        sub.type = 'triangle';
+        sub.frequency.setValueAtTime(f / 2, now);
+        sub.connect(filt);
+        sub.start(now);
+        sub.stop(now + dur + 0.22);
+      }
+    });
+  }
+
+  /* Expressive Bansuri-style flute with gamaka glide + breath + vibrato */
+  function playFlute(freq, dur, vol = 0.145) {
+    if (!audioCtx || !freq) return;
+    const now = audioCtx.currentTime;
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    osc1.type = 'sine';
+    osc2.type = 'triangle';
+
+    const startF = lastFluteFreq > 0 ? lastFluteFreq : freq * 0.96;
+    const glide = Math.min(0.075, dur * 0.25);
+    osc1.frequency.setValueAtTime(startF, now);
+    osc1.frequency.exponentialRampToValueAtTime(freq, now + glide);
+    osc2.frequency.setValueAtTime(startF * 2, now);
+    osc2.frequency.exponentialRampToValueAtTime(freq * 2, now + glide);
+    lastFluteFreq = freq;
+
+    // Gentle vibrato LFO
+    const lfo = audioCtx.createOscillator();
+    const lfoG = audioCtx.createGain();
+    lfo.frequency.setValueAtTime(5.3, now);
+    lfoG.gain.setValueAtTime(0, now);
+    lfoG.gain.linearRampToValueAtTime(freq * 0.0052, now + Math.min(0.18, dur * 0.45));
+    lfo.connect(lfoG);
+    lfoG.connect(osc1.frequency);
+
+    const o2G = audioCtx.createGain();
+    o2G.gain.value = 0.16;
+    const filt = audioCtx.createBiquadFilter();
+    filt.type = 'lowpass';
+    filt.frequency.setValueAtTime(2400, now);
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.06);
+    g.gain.setValueAtTime(vol * 0.85, now + Math.max(0.08, dur * 0.65));
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.08);
+
+    osc1.connect(filt);
+    osc2.connect(o2G);
+    o2G.connect(filt);
+    filt.connect(g);
+    g.connect(masterGain);
+    g.connect(fxSend);
+
+    // Subtle breath puff
+    if (noiseBuf) {
+      const bn = audioCtx.createBufferSource();
+      bn.buffer = noiseBuf;
+      const bf = audioCtx.createBiquadFilter();
+      bf.type = 'bandpass';
+      bf.frequency.setValueAtTime(Math.min(2600, freq * 2.4), now);
+      bf.Q.value = 3.2;
+      const bg = audioCtx.createGain();
+      bg.gain.setValueAtTime(0.0001, now);
+      bg.gain.linearRampToValueAtTime(0.032, now + 0.02);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      bn.connect(bf); bf.connect(bg); bg.connect(masterGain);
+      bn.start(now); bn.stop(now + 0.09);
+    }
+
+    osc1.start(now); osc2.start(now); lfo.start(now);
+    osc1.stop(now + dur + 0.12); osc2.stop(now + dur + 0.12); lfo.stop(now + dur + 0.12);
+  }
+
+  /* Veena / Sitar-inspired resonant pluck */
+  function playVeenaPluck(freq, dur = 0.55, vol = 0.085) {
+    if (!audioCtx || !freq) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, now);
+    const f = audioCtx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.Q.value = 3.2;
+    f.frequency.setValueAtTime(3600, now);
+    f.frequency.exponentialRampToValueAtTime(680, now + dur * 0.65);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(f); f.connect(g);
+    g.connect(masterGain); g.connect(fxSend);
+    osc.start(now); osc.stop(now + dur + 0.04);
+  }
+
+  /* Deep cinematic Dhol / Bass thump */
+  function playDhol(vol = 0.24) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(148, now);
+    osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(now); osc.stop(now + 0.28);
+  }
+
+  /* Crisp Tabla / Mridangam rim tap */
+  function playTabla(vol = 0.11) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(360, now);
+    osc.frequency.exponentialRampToValueAtTime(205, now + 0.055);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(now); osc.stop(now + 0.12);
+    if (noiseBuf) {
+      const n = audioCtx.createBufferSource(); n.buffer = noiseBuf;
+      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 2.0;
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(vol * 0.45, now);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      n.connect(bp); bp.connect(ng); ng.connect(masterGain);
+      n.start(now); n.stop(now + 0.055);
+    }
+  }
+
+  /* Delicate Ghungroo / shimmer tick */
+  function playGhungroo(vol = 0.038) {
+    if (!audioCtx || !noiseBuf) return;
+    const now = audioCtx.currentTime;
+    const n = audioCtx.createBufferSource(); n.buffer = noiseBuf;
+    const hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6800;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
+    n.connect(hp); hp.connect(g); g.connect(masterGain);
+    n.start(now); n.stop(now + 0.05);
+  }
+
+  function playCinemaFlourish() {
+    initAudioEngine();
+    if (!audioCtx) return;
+    const notes = currentTrack === 'festive'
+      ? [523.25, 659.25, 783.99, 987.77, 1046.50]
+      : [587.33, 659.25, 739.99, 880.00, 1174.66];
+    notes.forEach((f, i) => setTimeout(() => playVeenaPluck(f, 0.58, 0.068), i * 62));
+  }
+
+  /* ---- TRACK 1: Original Mohanam-Raga Cinema Flute Melody (96 BPM 8ths) ---- */
+  const FLUTE_CHORDS = [
+    [293.66, 369.99, 440.00], // D major
+    [246.94, 293.66, 369.99], // B minor
+    [196.00, 246.94, 293.66], // G major
+    [220.00, 277.18, 329.63], // A major
+  ];
+  // [noteHz, durSteps] — 0 means rest
+  const FLUTE_LEAD = {
+    0:[587.33,3], 3:[659.25,1], 4:[739.99,4], 8:[880.00,3], 11:[739.99,1], 12:[659.25,4],
+    16:[587.33,3], 19:[493.88,1], 20:[440.00,4], 24:[493.88,2], 26:[587.33,2], 28:[659.25,4],
+    32:[739.99,3], 35:[880.00,1], 36:[987.77,4], 40:[880.00,2], 42:[739.99,2], 44:[659.25,4],
+    48:[587.33,2], 50:[659.25,2], 52:[739.99,3], 55:[659.25,1], 56:[587.33,6], 62:[440.00,2],
+  };
+
+  /* ---- TRACK 2: Original Hamsadhwani-Raga Festive Celebration Groove ---- */
+  const FESTIVE_CHORDS = [
+    [261.63, 329.63, 392.00], // C major
+    [196.00, 246.94, 293.66], // G major
+    [220.00, 261.63, 329.63], // A minor
+    [174.61, 220.00, 261.63], // F major
+  ];
+  const FESTIVE_RIFF = {
+    0:[523.25,2], 2:[659.25,2], 4:[783.99,2], 6:[987.77,2], 8:[1046.50,4], 12:[783.99,2], 14:[659.25,2],
+    16:[783.99,2], 18:[987.77,2], 20:[783.99,2], 22:[659.25,2], 24:[587.33,4], 28:[523.25,4],
+    32:[523.25,2], 34:[659.25,2], 36:[783.99,2], 38:[1046.50,2], 40:[1174.66,4], 44:[1046.50,2], 46:[987.77,2],
+    48:[783.99,2], 50:[659.25,2], 52:[587.33,2], 54:[659.25,2], 56:[523.25,6],
+  };
+
+  function runBgmTick() {
+    if (!audioEnabled || currentTrack === 'custom') return;
+    const s = stepIdx % 64;
+    const bar = Math.floor(s / 16);
+    const local = s % 16;
+
+    if (currentTrack === 'flute') {
+      const stepSec = 0.30;
+      if (local === 0) playStringPad(FLUTE_CHORDS[bar], stepSec * 16.2, 0.056);
+      if (FLUTE_LEAD[s]) playFlute(FLUTE_LEAD[s][0], FLUTE_LEAD[s][1] * stepSec * 0.96, 0.145);
+      // Soft tanpura/veena arpeggio sparkle
+      if (local === 0 || local === 4 || local === 8 || local === 12) {
+        const chord = FLUTE_CHORDS[bar];
+        playVeenaPluck(chord[(local / 4) % chord.length] * (local === 8 ? 2 : 1), 0.72, 0.055);
+      }
+      // Gentle cinema dhol-tabla groove
+      if (local === 0 || local === 6 || local === 8) playDhol(local === 0 ? 0.19 : 0.13);
+      if (local === 4 || local === 12 || local === 14) playTabla(0.082);
+      if (local % 2 === 1) playGhungroo(0.022);
+    } else if (currentTrack === 'festive') {
+      const stepSec = 0.21;
+      if (local === 0) playStringPad(FESTIVE_CHORDS[bar], stepSec * 16.1, 0.064);
+      if (FESTIVE_RIFF[s]) {
+        const [f, d] = FESTIVE_RIFF[s];
+        playVeenaPluck(f, d * stepSec * 1.15, 0.105);
+        playFlute(f, d * stepSec * 0.88, 0.085);
+      }
+      // Lively celebration dhol / teenmaar-inspired beat
+      if (local === 0 || local === 3 || local === 6 || local === 8 || local === 11) playDhol(local === 0 || local === 8 ? 0.27 : 0.18);
+      if (local === 2 || local === 4 || local === 10 || local === 12 || local === 14 || local === 15) playTabla(local % 4 === 0 ? 0.125 : 0.09);
+      if (local % 2 === 1) playGhungroo(0.042);
+    }
+    stepIdx++;
+  }
+
+  const audioBtn = document.getElementById('audioBtn');
+  const audioLabel = document.getElementById('audioLabel');
+  const audioMenuBtn = document.getElementById('audioMenuBtn');
+  const audioMenu = document.getElementById('audioMenu');
+  const mp3FileInput = document.getElementById('mp3FileInput');
+
+  function updateAudioUi() {
+    audioBtn.classList.toggle('active', audioEnabled);
+    if (!audioEnabled) {
+      audioLabel.textContent = UI.audioOff;
+    } else if (currentTrack === 'flute') {
+      audioLabel.textContent = UI.audioOnFlute;
+    } else if (currentTrack === 'festive') {
+      audioLabel.textContent = UI.audioOnFestive;
+    } else {
+      audioLabel.textContent = UI.audioOnCustom;
+    }
+    document.querySelectorAll('.track-opt').forEach(btn => {
+      const tr = btn.dataset.track || (btn.id === 'customMp3Btn' ? 'custom' : '');
+      const sel = tr === currentTrack;
+      btn.classList.toggle('selected', sel);
+      const tick = btn.querySelector('span:last-child');
+      if (tick) tick.textContent = sel ? '\u2713' : '';
+    });
+  }
+
+  function stopAllAudio() {
+    audioEnabled = false;
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    customAudio.pause();
+    updateAudioUi();
+  }
+
+  function startAudio() {
+    audioEnabled = true;
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    customAudio.pause();
+
+    if (currentTrack === 'custom') {
+      const src = customObjectUrl || CUSTOM_SONG_URL;
+      if (src) {
+        customAudio.src = src;
+        customAudio.play().catch(() => {
+          showToast(UI.mp3FailToast);
+          currentTrack = 'flute';
+          startSynthLoop();
+        });
+        updateAudioUi();
+        return;
+      } else {
+        currentTrack = 'flute';
+      }
+    }
+    startSynthLoop();
+  }
+
+  function startSynthLoop() {
+    initAudioEngine();
+    lastFluteFreq = 0;
+    stepIdx = 0;
+    const ms = currentTrack === 'festive' ? 210 : 300;
+    runBgmTick();
+    bgmTimer = setInterval(runBgmTick, ms);
+    updateAudioUi();
+  }
+
+  audioBtn.addEventListener('click', () => {
+    if (audioEnabled) stopAllAudio();
+    else startAudio();
+  });
+
+  audioMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    audioMenu.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.audio-group')) audioMenu.classList.remove('open');
+  });
+
+  document.querySelectorAll('.track-opt[data-track]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTrack = btn.dataset.track;
+      audioMenu.classList.remove('open');
+      startAudio();
+    });
+  });
+
+  document.getElementById('customMp3Btn').addEventListener('click', () => {
+    mp3FileInput.click();
+  });
+
+  mp3FileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (customObjectUrl) URL.revokeObjectURL(customObjectUrl);
+    customObjectUrl = URL.createObjectURL(file);
+    currentTrack = 'custom';
+    audioMenu.classList.remove('open');
+    showToast(UI.mp3LoadedToast);
+    startAudio();
+  });
+
+  /* ========== 4. BUTTONS & TOAST ========== */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  document.getElementById('nextWishBtn').addEventListener('click', () => {
+    renderWish(true);
+    launchSalvo(4);
+    if (audioEnabled && currentTrack !== 'custom') playCinemaFlourish();
+  });
+
+  document.getElementById('copyWishBtn').addEventListener('click', async () => {
+    const text = WISHES[currentWishIndex] + UI.copySuffix;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(UI.copiedMsg);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(UI.copiedMsg); }
+      catch (e) { showToast(UI.copyFallback); }
+      ta.remove();
+    }
+  });
+
+  /* ========== 5. PURE-JS QR ENCODER (ISO/IEC 18004, ECC M, V1-V10) ========== */
+  const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) { GF_EXP[i] = x; GF_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  })();
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  function rsGenPoly(deg) {
+    let g = [1];
+    for (let i = 0; i < deg; i++) {
+      const ng = new Array(g.length + 1).fill(0), f = GF_EXP[i];
+      for (let j = 0; j < g.length; j++) { ng[j] ^= g[j]; ng[j + 1] ^= gfMul(g[j], f); }
+      g = ng;
+    }
+    return g;
+  }
+  function rsEncode(data, ecLen) {
+    const gen = rsGenPoly(ecLen), res = data.concat(new Array(ecLen).fill(0));
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) for (let j = 1; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+    }
+    return res.slice(data.length);
+  }
+  const QR_ALIGN = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+  const QR_SPEC_M = {1:[10,1,16,0,0],2:[16,1,28,0,0],3:[26,1,44,0,0],4:[18,2,32,0,0],5:[24,2,43,0,0],6:[16,4,27,0,0],7:[18,4,31,0,0],8:[22,2,38,2,39],9:[22,3,36,2,37],10:[26,4,43,1,44]};
+  function bchFormat(mask) {
+    const data = mask & 7; let d = data << 10;
+    for (let i = 14; i >= 10; i--) if (d & (1 << i)) d ^= 0x537 << (i - 10);
+    return ((data << 10) | d) ^ 0x5412;
+  }
+  function bchVersion(v) {
+    let d = v << 12;
+    for (let i = 17; i >= 12; i--) if (d & (1 << i)) d ^= 0x1f25 << (i - 12);
+    return (v << 12) | d;
+  }
+  function encodeQRMatrix(text) {
+    const raw = new TextEncoder().encode(text);
+    let v = 0;
+    for (let cand = 1; cand <= 10; cand++) {
+      const [, g1b, g1d, g2b, g2d] = QR_SPEC_M[cand];
+      const totalData = g1b * g1d + g2b * g2d;
+      const cap = Math.floor((totalData * 8 - 4 - (cand <= 9 ? 8 : 16)) / 8);
+      if (raw.length <= cap) { v = cand; break; }
+    }
+    if (!v) throw new Error('URL too long (max 213 bytes).');
+    const [ec, g1b, g1d, g2b, g2d] = QR_SPEC_M[v];
+    const totalData = g1b * g1d + g2b * g2d;
+    const bits = [];
+    const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4); pushBits(raw.length, v <= 9 ? 8 : 16);
+    for (let i = 0; i < raw.length; i++) pushBits(raw[i], 8);
+    pushBits(0, Math.min(4, totalData * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let val = 0; for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j]; codewords.push(val);
+    }
+    for (let p = 0; codewords.length < totalData; p++) codewords.push(p % 2 === 0 ? 0xec : 0x11);
+    const blocks = [], ecs = []; let idx = 0;
+    for (let i = 0; i < g1b; i++) { const b = codewords.slice(idx, idx + g1d); idx += g1d; blocks.push(b); ecs.push(rsEncode(b, ec)); }
+    for (let i = 0; i < g2b; i++) { const b = codewords.slice(idx, idx + g2d); idx += g2d; blocks.push(b); ecs.push(rsEncode(b, ec)); }
+    const finalCw = [], maxLen = Math.max(...blocks.map(b => b.length));
+    for (let i = 0; i < maxLen; i++) for (const b of blocks) if (i < b.length) finalCw.push(b[i]);
+    for (let i = 0; i < ec; i++) for (const e of ecs) finalCw.push(e[i]);
+    const finalBits = [];
+    for (const cw of finalCw) for (let i = 7; i >= 0; i--) finalBits.push((cw >> i) & 1);
+    const size = 17 + 4 * v;
+    const mat = Array.from({ length: size }, () => new Array(size).fill(0));
+    const res = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setFn = (r, c, val) => { mat[r][c] = val ? 1 : 0; res[r][c] = true; };
+    const placeFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+        const r = r0 + dr, c = c0 + dc;
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          setFn(r, c, (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
+        }
+      }
+    };
+    placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+    const coords = QR_ALIGN[v];
+    for (const r0 of coords) for (const c0 of coords) {
+      if ((r0 === coords[0] && c0 === coords[0]) || (r0 === coords[0] && c0 === coords[coords.length - 1]) || (r0 === coords[coords.length - 1] && c0 === coords[0])) continue;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setFn(r0 + dr, c0 + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+    }
+    for (let i = 8; i < size - 8; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    setFn(size - 8, 8, true);
+    for (let i = 0; i < 9; i++) { if (!res[8][i]) setFn(8, i, false); if (!res[i][8]) setFn(i, 8, false); }
+    for (let i = 0; i < 8; i++) { setFn(8, size - 1 - i, false); setFn(size - 1 - i, 8, false); }
+    if (v >= 7) {
+      const vb = bchVersion(v);
+      for (let i = 0; i < 18; i++) {
+        const bit = (vb >> i) & 1, r = Math.floor(i / 3), c = size - 11 + (i % 3);
+        setFn(r, c, bit); setFn(c, r, bit);
+      }
+    }
+    let bIdx = 0, up = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < size; step++) {
+        const r = up ? size - 1 - step : step;
+        for (const dc of [0, -1]) {
+          const c = col + dc;
+          if (!res[r][c]) { mat[r][c] = bIdx < finalBits.length ? finalBits[bIdx] : 0; bIdx++; }
+        }
+      }
+      up = !up;
+    }
+    const maskFn = (m, r, c) => [
+      (r + c) % 2 === 0, r % 2 === 0, c % 3 === 0, (r + c) % 3 === 0,
+      (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      ((r * c) % 2 + (r * c) % 3) === 0,
+      (((r * c) % 2 + (r * c) % 3) % 2) === 0,
+      (((r + c) % 2 + (r * c) % 3) % 2) === 0
+    ][m];
+    const penalty = (g) => {
+      let p = 0;
+      for (let i = 0; i < size; i++) {
+        let rr = 1, rc = 1;
+        for (let j = 1; j < size; j++) {
+          if (g[i][j] === g[i][j - 1]) rr++; else { if (rr >= 5) p += rr - 2; rr = 1; }
+          if (g[j][i] === g[j - 1][i]) rc++; else { if (rc >= 5) p += rc - 2; rc = 1; }
+        }
+        if (rr >= 5) p += rr - 2; if (rc >= 5) p += rc - 2;
+      }
+      for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) {
+        const s = g[r][c] + g[r][c + 1] + g[r + 1][c] + g[r + 1][c + 1];
+        if (s === 0 || s === 4) p += 3;
+      }
+      const p1 = '10111010000', p2 = '00001011101';
+      for (let i = 0; i < size; i++) {
+        let rs = '', cs = '';
+        for (let j = 0; j < size; j++) { rs += g[i][j]; cs += g[j][i]; }
+        for (let j = 0; j <= size - 11; j++) {
+          const a = rs.slice(j, j + 11), b = cs.slice(j, j + 11);
+          if (a === p1 || a === p2) p += 40; if (b === p1 || b === p2) p += 40;
+        }
+      }
+      let dark = 0;
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) dark += g[r][c];
+      const pct = (dark * 100) / (size * size);
+      p += Math.floor(Math.min(Math.abs(Math.floor(pct / 5) * 5 - 50), Math.abs((Math.floor(pct / 5) + 1) * 5 - 50)) / 5) * 10;
+      return p;
+    };
+    const tl = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    const br = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+    let bestP = Infinity, bestG = null;
+    for (let m = 0; m < 8; m++) {
+      const g = mat.map(row => row.slice());
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!res[r][c] && maskFn(m, r, c)) g[r][c] ^= 1;
+      const fmt = bchFormat(m);
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >> (14 - i)) & 1; g[tl[i][0]][tl[i][1]] = bit; g[br[i][0]][br[i][1]] = bit;
+      }
+      const sc = penalty(g);
+      if (sc < bestP) { bestP = sc; bestG = g; }
+    }
+    return bestG;
+  }
+
+  function drawQRToCanvas(targetCanvas, matrix, pxSize = 600, quiet = 4) {
+    const n = matrix.length, total = n + quiet * 2;
+    const mod = Math.max(2, Math.floor(pxSize / total));
+    const exact = total * mod;
+    targetCanvas.width = exact; targetCanvas.height = exact;
+    const c = targetCanvas.getContext('2d');
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, exact, exact);
+    c.fillStyle = '#0a0e24';
+    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+      if (matrix[r][col]) c.fillRect((col + quiet) * mod, (r + quiet) * mod, mod, mod);
+    }
+  }
+
+  const qrModal = document.getElementById('qrModal');
+  const qrUrlInput = document.getElementById('qrUrlInput');
+  const qrCanvas = document.getElementById('qrCanvas');
+  const qrStatus = document.getElementById('qrStatus');
+  let activeMatrix = null, activeUrl = '';
+
+  function getCleanCurrentUrl() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      const host = location.hostname;
+      if (host && host !== 'localhost' && host !== '127.0.0.1') {
+        const u = new URL(location.href);
+        u.searchParams.delete('qr');
+        if (u.hash === '#qr') u.hash = '';
+        return u.toString();
+      }
+    }
+    return '';
+  }
+
+  function updateQRCode(urlText) {
+    const trimmed = (urlText || '').trim();
+    if (!trimmed) {
+      qrStatus.textContent = UI.qrEmptyMsg;
+      const c = qrCanvas.getContext('2d');
+      qrCanvas.width = 240; qrCanvas.height = 240;
+      c.fillStyle = '#f8f9fc'; c.fillRect(0, 0, 240, 240);
+      c.fillStyle = '#334'; c.font = 'bold 14px ' + UI.fontCanvas;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(UI.qrBoxLine1, 120, 108, 220);
+      c.fillText(UI.qrBoxLine2, 120, 132, 220);
+      activeMatrix = null; activeUrl = '';
+      return;
+    }
+    try {
+      const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+      const mat = encodeQRMatrix(normalized);
+      drawQRToCanvas(qrCanvas, mat, 560, 4);
+      activeMatrix = mat; activeUrl = normalized;
+      qrUrlInput.value = normalized;
+      qrStatus.textContent = UI.qrReadyMsg;
+    } catch (err) {
+      qrStatus.textContent = err.message;
+      activeMatrix = null;
+    }
+  }
+
+  function openQrModal() {
+    qrModal.classList.add('open');
+    const live = getCleanCurrentUrl();
+    if (!qrUrlInput.value && live) qrUrlInput.value = live;
+    updateQRCode(qrUrlInput.value || live);
+  }
+
+  document.getElementById('qrBtnTop').addEventListener('click', openQrModal);
+  document.getElementById('closeQrBtn').addEventListener('click', () => qrModal.classList.remove('open'));
+  qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+  document.getElementById('applyUrlBtn').addEventListener('click', () => updateQRCode(qrUrlInput.value));
+  qrUrlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') updateQRCode(qrUrlInput.value); });
+
+  function triggerDownload(dataUrl, filename) {
+    const a = document.createElement('a'); a.href = dataUrl; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  document.getElementById('dlQrBtn').addEventListener('click', () => {
+    if (!activeMatrix) { showToast(UI.qrPasteToast); return; }
+    const out = document.createElement('canvas');
+    drawQRToCanvas(out, activeMatrix, 1024, 4);
+    triggerDownload(out.toDataURL('image/png'), UI.qrFilePrefix + '-qr.png');
+    showToast('PNG downloaded!');
+  });
+
+  document.getElementById('dlPosterBtn').addEventListener('click', () => {
+    if (!activeMatrix) { showToast(UI.qrPasteToast); return; }
+    const p = document.createElement('canvas');
+    p.width = 1080; p.height = 1440;
+    const pc = p.getContext('2d');
+    const g = pc.createRadialGradient(540, 320, 80, 540, 720, 1080);
+    g.addColorStop(0, '#32195e'); g.addColorStop(0.5, '#10153a'); g.addColorStop(1, '#060919');
+    pc.fillStyle = g; pc.fillRect(0, 0, 1080, 1440);
+
+    // Subtle UDAYKUMAR diagonal watermark on poster
+    pc.save();
+    pc.translate(540, 720); pc.rotate(-0.34);
+    pc.font = '700 34px Georgia, serif';
+    pc.fillStyle = 'rgba(255, 217, 125, 0.08)';
+    pc.textAlign = 'center';
+    for (let y = -1100; y <= 1100; y += 160) {
+      for (let x = -900; x <= 900; x += 420) {
+        pc.fillText('UDAYKUMAR \u2726 2027', x, y);
+      }
+    }
+    pc.restore();
+
+    for (let i = 0; i < 85; i++) {
+      const sx = Math.random() * 1080, sy = Math.random() * 1440, sr = Math.random() * 3.2 + 0.8;
+      pc.fillStyle = i % 3 === 0 ? 'rgba(255,217,125,0.75)' : 'rgba(255,255,255,0.55)';
+      pc.beginPath(); pc.arc(sx, sy, sr, 0, Math.PI * 2); pc.fill();
+    }
+    pc.strokeStyle = 'rgba(255, 217, 125, 0.58)'; pc.lineWidth = 4; pc.strokeRect(48, 48, 984, 1344);
+    pc.strokeStyle = 'rgba(255, 217, 125, 0.25)'; pc.lineWidth = 2; pc.strokeRect(64, 64, 952, 1312);
+    pc.textAlign = 'center';
+    pc.fillStyle = '#ffe5a3';
+    pc.font = '700 40px ' + UI.fontCanvas;
+    pc.fillText(UI.heroSub, 540, 178, 900);
+    const tg = pc.createLinearGradient(280, 290, 800, 290);
+    tg.addColorStop(0, '#ffd97d'); tg.addColorStop(0.5, '#fffdf4'); tg.addColorStop(1, '#ff99c8');
+    pc.fillStyle = tg;
+    pc.font = '900 130px Georgia, serif';
+    pc.fillText('2027!', 540, 305);
+    pc.fillStyle = '#72efdd';
+    pc.font = '700 32px ' + UI.fontCanvas;
+    pc.fillText(UI.posterBy, 540, 376, 900);
+    pc.fillStyle = 'rgba(255, 243, 215, 0.90)';
+    pc.font = '600 30px ' + UI.fontCanvas;
+    pc.fillText(UI.posterSub, 540, 434, 900);
+
+    const bx = 200, by = 480, bw = 680, bh = 680, br = 44;
+    pc.fillStyle = '#ffffff';
+    pc.beginPath();
+    pc.moveTo(bx + br, by);
+    pc.arcTo(bx + bw, by, bx + bw, by + bh, br);
+    pc.arcTo(bx + bw, by + bh, bx, by + bh, br);
+    pc.arcTo(bx, by + bh, bx, by, br);
+    pc.arcTo(bx, by, bx + bw, by, br);
+    pc.closePath(); pc.fill();
+    const qrTmp = document.createElement('canvas');
+    drawQRToCanvas(qrTmp, activeMatrix, 600, 3);
+    pc.drawImage(qrTmp, 540 - 295, by + 45, 590, 590);
+
+    pc.fillStyle = '#ffd97d';
+    pc.font = '700 29px ' + UI.fontCanvas;
+    pc.fillText(UI.posterFooter, 540, 1236, 900);
+    pc.fillStyle = 'rgba(255, 240, 200, 0.72)';
+    pc.font = '400 21px monospace';
+    pc.fillText(activeUrl.length > 52 ? activeUrl.slice(0, 49) + '...' : activeUrl, 540, 1296, 900);
+    triggerDownload(p.toDataURL('image/png'), UI.qrFilePrefix + '-poster.png');
+    showToast('Poster downloaded!');
+  });
+
+  document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+    const link = activeUrl || qrUrlInput.value.trim();
+    if (!link) { showToast(UI.qrPasteToast); return; }
+    try { await navigator.clipboard.writeText(link); showToast(UI.linkCopied); }
+    catch (_) { showToast(UI.copyFallback); }
+  });
+
+  if (location.hash === '#qr' || new URLSearchParams(location.search).get('qr') === '1') openQrModal();
+})();
+</script>
+</body>
+</html>
